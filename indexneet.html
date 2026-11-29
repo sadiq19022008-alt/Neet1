@@ -1,0 +1,2551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="amoled">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="app-version" content="3.1.0">
+<meta name="syllabus-version" content="NMC-2026-Official">
+<meta name="theme-color" content="#000000" id="meta-theme-color">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="NEET 2027">
+<meta name="description" content="POCO M8 AMOLED optimized, micro-topic controllable & auto-updatable NEET 2027 Command Center v3.1.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2322c55e' stroke-width='5'/%3E%3Cpath d='M21 33l7 7 15-16' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>NEET 2027 Command Center v3.1</title>
+<style>
+/* ===== THEME TOKENS (TRUE OLED BLACK DEFAULT FOR POCO M8 6.77" FLOW AMOLED) ===== */
+:root, [data-theme="amoled"] {
+  --bg: #000000;
+  --surface: #0a0c0f;
+  --surface2: #12161c;
+  --surface3: #1b222c;
+  --border: #1e2530;
+  --border-strong: #313d4f;
+  --text: #f0f4f8;
+  --muted: #93a0b2;
+  --dim: #647182;
+  --phy: #38bdf8;
+  --phy-bg: rgba(56,189,248,0.13);
+  --chem: #c084fc;
+  --chem-bg: rgba(192,132,252,0.13);
+  --bio: #34d399;
+  --bio-bg: rgba(52,211,153,0.13);
+  --accent: #38bdf8;
+  --ok: #22c55e;
+  --ok-bg: rgba(34,197,94,0.14);
+  --warn: #f59e0b;
+  --warn-bg: rgba(245,158,11,0.14);
+  --danger: #ef4444;
+  --danger-bg: rgba(239,68,68,0.14);
+}
+[data-theme="slate"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface2: #1e293b;
+  --surface3: #28364d;
+  --border: #2a374c;
+  --border-strong: #3e506b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --phy: #38bdf8;
+  --phy-bg: rgba(56,189,248,0.14);
+  --chem: #c084fc;
+  --chem-bg: rgba(192,132,252,0.14);
+  --bio: #34d399;
+  --bio-bg: rgba(52,211,153,0.14);
+  --accent: #38bdf8;
+  --ok: #22c55e;
+  --ok-bg: rgba(34,197,94,0.14);
+  --warn: #f59e0b;
+  --warn-bg: rgba(245,158,11,0.14);
+  --danger: #ef4444;
+  --danger-bg: rgba(239,68,68,0.14);
+}
+[data-theme="paper"] {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --surface2: #ece7dc;
+  --surface3: #e0d9ca;
+  --border: #d5cebe;
+  --border-strong: #b4ab97;
+  --text: #16181d;
+  --muted: #525965;
+  --dim: #79818f;
+  --phy: #0284c7;
+  --phy-bg: rgba(2,132,199,0.11);
+  --chem: #7e22ce;
+  --chem-bg: rgba(126,34,206,0.10);
+  --bio: #059669;
+  --bio-bg: rgba(5,150,105,0.11);
+  --accent: #0284c7;
+  --ok: #15803d;
+  --ok-bg: rgba(21,128,61,0.11);
+  --warn: #b45309;
+  --warn-bg: rgba(180,83,9,0.11);
+  --danger: #dc2626;
+  --danger-bg: rgba(220,38,38,0.11);
+}
+
+/* ===== BASE & POCO M8 3D-CURVED EDGE SAFE ARCHITECTURE ===== */
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.42;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+}
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  border-radius: 10px;
+  padding: 7px 11px;
+  min-height: 38px;
+  touch-action: manipulation;
+  user-select: none;
+}
+button:active { opacity: 0.78; transform: scale(0.985); }
+input, select, textarea {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  min-height: 40px;
+  outline: none;
+  width: 100%;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+/* 14px horizontal curved-edge guard for POCO M8 6.77" 3D-curved display */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+}
+
+/* ===== UPDATE & WHAT'S NEW BANNERS ===== */
+.update-bar {
+  display: none;
+  background: var(--ok-bg);
+  border-bottom: 1px solid var(--ok);
+  color: var(--ok);
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.update-bar.show { display: flex; }
+.whatsnew-bar {
+  display: none;
+  background: var(--phy-bg);
+  border-bottom: 1px solid var(--phy);
+  color: var(--phy);
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.whatsnew-bar.show { display: flex; }
+
+/* ===== COMPACT COLLAPSIBLE HUD (TALL 20:9 SCREEN OPTIMIZED) ===== */
+.hud {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: calc(6px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+}
+.hud-inner { max-width: 980px; margin: 0 auto; }
+.hud-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.hud-left { display: flex; align-items: center; gap: 7px; min-width: 0; cursor: pointer; }
+.brand { font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+.compact-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hud-actions { display: flex; gap: 5px; align-items: center; }
+.pill-btn {
+  padding: 4px 9px;
+  min-height: 32px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--surface2);
+  color: var(--text);
+  white-space: nowrap;
+}
+.pill-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+.hud-details { margin-top: 8px; }
+.hud-details.collapsed { display: none; }
+.hud-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.metric-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; }
+.metric-lbl { font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.metric-val { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.metric-sub { font-size: 10px; color: var(--dim); }
+.sub-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+.sub-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; text-align: left; min-height: auto; }
+.sub-chip-top { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; }
+.bar-track { height: 5px; background: var(--surface3); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.bar-fill { height: 100%; border-radius: 999px; }
+
+.c-phy { color: var(--phy); }
+.c-chem { color: var(--chem); }
+.c-bio { color: var(--bio); }
+.bg-phy { background: var(--phy); }
+.bg-chem { background: var(--chem); }
+.bg-bio { background: var(--bio); }
+.bg-ok { background: var(--ok); }
+.bg-warn { background: var(--warn); }
+
+/* ===== ZEN MODE ===== */
+body.zen .hud-details,
+body.zen .nav-desktop,
+body.zen .nav-mobile,
+body.zen .hide-in-zen { display: none !important; }
+body.zen { padding-bottom: 24px; }
+.zen-banner {
+  display: none;
+  margin-top: 7px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok);
+  color: var(--ok);
+  font-size: 12px;
+  font-weight: 700;
+  justify-content: space-between;
+  align-items: center;
+}
+body.zen .zen-banner { display: flex; }
+
+/* ===== NAVIGATION ===== */
+.nav-desktop { display: flex; gap: 6px; margin-top: 8px; }
+.nav-btn {
+  flex: 1;
+  padding: 7px 8px;
+  font-weight: 700;
+  font-size: 12.5px;
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.nav-btn.active { background: var(--surface3); color: var(--text); border-color: var(--accent); }
+.nav-mobile {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 5px 10px calc(6px + env(safe-area-inset-bottom));
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.nav-mobile button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 2px;
+  min-height: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 10px;
+  gap: 2px;
+  position: relative;
+}
+.nav-mobile button.active { color: var(--accent); background: var(--surface2); }
+.nav-ico { font-size: 16px; line-height: 1; }
+.dot-badge {
+  position: absolute;
+  top: 4px;
+  right: 12px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 700px) {
+  .nav-desktop { display: none; }
+  .nav-mobile { display: grid; }
+  .hud-metrics { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ===== CARDS, BUTTONS & TAGS ===== */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px; margin-bottom: 10px; }
+.card-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
+.card-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+.card-sub { font-size: 11.5px; color: var(--muted); }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.btn-primary { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 800; }
+.btn-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); font-weight: 700; }
+.btn-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--warn); font-weight: 700; }
+.btn-danger { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); font-weight: 700; }
+.btn-sm { min-height: 32px; padding: 4px 9px; font-size: 11.5px; font-weight: 700; border-radius: 8px; }
+.btn-ico { min-height: 34px; min-width: 34px; padding: 4px 7px; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+
+.tag { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 6px; font-size: 10.5px; font-weight: 700; }
+.tag-phy { background: var(--phy-bg); color: var(--phy); }
+.tag-chem { background: var(--chem-bg); color: var(--chem); }
+.tag-bio { background: var(--bio-bg); color: var(--bio); }
+.tag-gen { background: var(--surface3); color: var(--muted); }
+.tag-full { background: var(--warn-bg); color: var(--warn); }
+.tag-oneshot { background: var(--phy-bg); color: var(--phy); }
+.tag-vh { background: var(--danger-bg); color: var(--danger); }
+.tag-ok { background: var(--ok-bg); color: var(--ok); }
+
+/* ===== VOLUME COUNTERS & LIFETIME STATS ===== */
+.vol-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 11px; padding: 10px; }
+.vol-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.vol-num { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer; }
+.vol-btns { display: flex; gap: 6px; margin-top: 8px; }
+.vol-btns button { flex: 1; font-weight: 800; min-height: 40px; }
+.life-strip {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ===== CHECKLIST ROWS ===== */
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+.task-row.done { opacity: 0.56; }
+.task-row.done .task-text { text-decoration: line-through; }
+.chk-box {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 7px;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 900;
+}
+.chk-box.checked { background: var(--ok); border-color: var(--ok); color: #000; }
+.chk-box.partial { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+.task-body { flex: 1; min-width: 0; }
+.task-text { font-weight: 600; word-break: break-word; font-size: 13.5px; }
+.task-meta { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.del-btn { padding: 2px 7px; min-height: 30px; font-size: 12px; background: transparent; color: var(--dim); border-color: transparent; }
+
+/* ===== TOPIC-LEVEL SYLLABUS ACCORDION (120Hz OPTIMIZED) ===== */
+.unit-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: 92px;
+}
+.unit-card.mastered { border-color: var(--ok); }
+.unit-head { padding: 11px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
+.unit-title { font-weight: 800; font-size: 13.8px; line-height: 1.3; }
+.unit-body { border-top: 1px solid var(--border); padding: 8px 10px 10px; background: var(--bg); }
+.unit-toolbar { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+.topic-row { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 9px; margin-bottom: 6px; }
+.topic-row.t-done { border-color: rgba(34,197,94,0.45); }
+.topic-row.t-weak { border-color: rgba(239,68,68,0.55); }
+.topic-main { display: flex; align-items: flex-start; gap: 9px; }
+.topic-title { flex: 1; font-size: 13px; font-weight: 600; line-height: 1.35; word-break: break-word; }
+.topic-row.t-done .topic-title { color: var(--muted); }
+.topic-note { margin-top: 4px; font-size: 11.5px; color: var(--warn); background: var(--warn-bg); padding: 3px 7px; border-radius: 6px; display: inline-block; }
+.topic-actions { display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap; margin-top: 7px; padding-top: 6px; border-top: 1px solid var(--border); }
+.ms-strip { display: flex; gap: 4px; flex-wrap: wrap; }
+.ms-pill { padding: 3px 8px; min-height: 30px; font-size: 11px; font-weight: 700; border-radius: 7px; background: var(--surface); color: var(--muted); }
+.ms-pill.on { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+
+/* ===== FILTERS & SUB-TABS ===== */
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.filter-pill { padding: 5px 10px; min-height: 34px; font-size: 12px; font-weight: 700; border-radius: 999px; background: var(--surface2); color: var(--muted); }
+.filter-pill.active { background: var(--accent); color: #000; border-color: var(--accent); }
+.seg-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
+.seg-bar button { padding: 6px 4px; font-size: 11.5px; font-weight: 700; min-height: 36px; background: var(--surface); color: var(--muted); }
+.seg-bar button.active { background: var(--surface3); color: var(--text); border-color: var(--accent); }
+
+/* ===== HEATMAP ===== */
+.heat-grid { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; }
+.heat-cell {
+  aspect-ratio: 1;
+  border-radius: 5px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--dim);
+  padding: 0;
+  min-height: 26px;
+}
+.heat-cell.l1 { background: rgba(34,197,94,0.22); color: var(--text); border-color: rgba(34,197,94,0.45); }
+.heat-cell.l2 { background: rgba(34,197,94,0.50); color: #fff; border-color: var(--ok); }
+.heat-cell.l3 { background: var(--ok); color: #000; border-color: var(--ok); }
+.heat-cell.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* ===== FLASH RECALL CARD ===== */
+.drill-card {
+  background: var(--surface2);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 16px 14px;
+  margin: 10px 0 12px;
+}
+.drill-text { font-size: 16px; font-weight: 800; line-height: 1.4; margin: 8px 0; }
+
+/* ===== BOTTOM-SHEET MODAL (THUMB-FRIENDLY ON 6.77" SCREEN) ===== */
+.sheet-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.78);
+  z-index: 80;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet-backdrop.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 600px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-top: 1px solid var(--border-strong);
+  border-radius: 18px 18px 0 0;
+  padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+}
+.sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 0 auto 12px; }
+
+/* ===== FORMS, TABLES & MISC ===== */
+.form-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.form-row > * { flex: 1; min-width: 105px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 8px 5px; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; }
+.mono { font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.empty { text-align: center; padding: 18px 12px; color: var(--muted); font-size: 12.5px; background: var(--surface2); border-radius: 10px; border: 1px dashed var(--border-strong); }
+.toast {
+  position: fixed;
+  bottom: calc(74px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--bg);
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 12.5px;
+  z-index: 95;
+  display: none;
+  max-width: 90vw;
+  text-align: center;
+}
+.toast.show { display: block; }
+details summary { cursor: pointer; font-weight: 700; padding: 6px 0; user-select: none; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ===== AUTO-UPDATE NOTIFICATION BAR ===== -->
+<div class="update-bar" id="update-bar">
+  <span id="update-bar-msg">🚀 New app update ready (Progress 100% safe)</span>
+  <button class="btn-primary btn-sm" onclick="applyAppReload()">Update Now</button>
+</div>
+
+<!-- ===== POST-UPDATE WELCOME BANNER ===== -->
+<div class="whatsnew-bar" id="whatsnew-bar">
+  <span>✨ Updated to v3.1.0: Recall Drill, CBT/OMR Stats, Topic Sort & Lifetime Qs</span>
+  <button class="btn-sm" onclick="dismissWhatsNew()">Got it</button>
+</div>
+
+<!-- ===== COMPACT COLLAPSIBLE HUD (POCO M8 6.77" OPTIMIZED) ===== -->
+<header class="hud">
+  <div class="hud-inner">
+    <div class="hud-top">
+      <div class="hud-left" onclick="toggleHudExpand()" title="Tap to expand/collapse stats">
+        <span class="brand">🎯 NEET 27</span>
+        <span class="compact-stat">
+          <span id="hud-pct-mini" style="color:var(--ok)">0.0%</span>
+          <span style="color:var(--dim)">·</span>
+          <span id="hud-score-mini">0/720</span>
+          <span style="color:var(--dim)">·</span>
+          <span id="hud-days-mini">--d</span>
+          <span id="hud-chev" style="color:var(--muted)">▾</span>
+        </span>
+      </div>
+      <div class="hud-actions">
+        <button class="pill-btn" id="btn-zen" onclick="toggleZen()">🧘 Zen</button>
+        <button class="pill-btn" id="btn-theme" onclick="cycleTheme()">🌙 OLED</button>
+      </div>
+    </div>
+
+    <div class="zen-banner">
+      <span>🔒 ZEN MODE (9–2 LOCKED) — Output Only</span>
+      <button class="pill-btn" onclick="toggleZen()">Exit</button>
+    </div>
+
+    <div class="hud-details collapsed" id="hud-details">
+      <div class="hud-metrics">
+        <div class="metric-box">
+          <div class="metric-lbl">Topic Mastery</div>
+          <div class="metric-val mono" id="hud-pct">0.0%</div>
+          <div class="bar-track"><div class="bar-fill bg-ok" id="hud-pct-bar" style="width:0%"></div></div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl">Readiness</div>
+          <div class="metric-val mono" id="hud-score">0/720</div>
+          <div class="metric-sub" id="hud-target-lbl">Target: 650</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl">Topics Done</div>
+          <div class="metric-val mono" id="hud-topics-done">0/222</div>
+          <div class="metric-sub" id="hud-exam-lbl">2027-05-02</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-lbl">Output Streak</div>
+          <div class="metric-val mono" id="hud-streak">0 d</div>
+          <div class="metric-sub" id="hud-today-stat">Today: 0%</div>
+        </div>
+      </div>
+
+      <div class="sub-strip">
+        <button class="sub-chip" onclick="jumpSubject('phy')">
+          <div class="sub-chip-top"><span class="c-phy">Physics</span><span class="mono" id="hud-phy-txt">0/180</span></div>
+          <div class="bar-track"><div class="bar-fill bg-phy" id="hud-phy-bar" style="width:0%"></div></div>
+        </button>
+        <button class="sub-chip" onclick="jumpSubject('chem')">
+          <div class="sub-chip-top"><span class="c-chem">Chemistry</span><span class="mono" id="hud-chem-txt">0/180</span></div>
+          <div class="bar-track"><div class="bar-fill bg-chem" id="hud-chem-bar" style="width:0%"></div></div>
+        </button>
+        <button class="sub-chip" onclick="jumpSubject('bio')">
+          <div class="sub-chip-top"><span class="c-bio">Biology</span><span class="mono" id="hud-bio-txt">0/360</span></div>
+          <div class="bar-track"><div class="bar-fill bg-bio" id="hud-bio-bar" style="width:0%"></div></div>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-desktop" id="nav-desktop">
+      <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">⚡ Today</button>
+      <button class="nav-btn" data-tab="topics" onclick="switchTab('topics')">📚 NMC Topics</button>
+      <button class="nav-btn" data-tab="queue" onclick="switchTab('queue')">📌 Queue & Recall</button>
+      <button class="nav-btn" data-tab="mocks" onclick="switchTab('mocks')">📊 Mocks & Mistakes</button>
+      <button class="nav-btn" data-tab="control" onclick="switchTab('control')">⚙️ Control & v3.1</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== TAB 1: TODAY'S WORK OUTPUT ==================== -->
+  <section id="tab-today">
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">🎯 Today's Question Output</div>
+          <div class="card-sub" id="today-date-label">--</div>
+        </div>
+        <button class="btn-sm hide-in-zen" onclick="openAddTaskSheet()">➕ New Goal</button>
+      </div>
+      <div class="grid-2">
+        <div class="vol-box">
+          <div class="vol-top">
+            <span style="font-weight:700" class="c-phy">Phy / Chem PYQs</span>
+            <span class="vol-num mono" onclick="customVolPrompt('pyq')" title="Tap number to set exact count"><span id="vol-pyq-cur">0</span> <span style="font-size:12px;color:var(--muted)">/ <span id="vol-pyq-goal">40</span> ✎</span></span>
+          </div>
+          <div class="bar-track" style="height:7px"><div class="bar-fill bg-phy" id="vol-pyq-bar" style="width:0%"></div></div>
+          <div class="vol-btns">
+            <button onclick="addVol('pyq', -5)">-5</button>
+            <button class="btn-ok" onclick="addVol('pyq', 5)">+5</button>
+            <button class="btn-primary" onclick="addVol('pyq', 10)">+10</button>
+          </div>
+        </div>
+        <div class="vol-box">
+          <div class="vol-top">
+            <span style="font-weight:700" class="c-bio">Bio NCERT MCQs</span>
+            <span class="vol-num mono" onclick="customVolPrompt('bio')" title="Tap number to set exact count"><span id="vol-bio-cur">0</span> <span style="font-size:12px;color:var(--muted)">/ <span id="vol-bio-goal">80</span> ✎</span></span>
+          </div>
+          <div class="bar-track" style="height:7px"><div class="bar-fill bg-bio" id="vol-bio-bar" style="width:0%"></div></div>
+          <div class="vol-btns">
+            <button onclick="addVol('bio', -10)">-10</button>
+            <button class="btn-ok" onclick="addVol('bio', 10)">+10</button>
+            <button class="btn-primary" onclick="addVol('bio', 20)">+20</button>
+          </div>
+        </div>
+      </div>
+      <div class="life-strip hide-in-zen" id="lifetime-strip"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">🔒 Locked Output (9 AM – 2 PM)</div>
+            <div class="card-sub">Core deliverables you choose to finish</div>
+          </div>
+          <span class="mono" style="font-size:12px;font-weight:800" id="locked-count">0/0</span>
+        </div>
+        <div id="list-locked"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">🔄 Versatile Output (Anytime)</div>
+            <div class="card-sub">Lectures, mixed drills & night scans</div>
+          </div>
+          <span class="mono" style="font-size:12px;font-weight:800" id="flex-count">0/0</span>
+        </div>
+        <div id="list-flex"></div>
+      </div>
+    </div>
+
+    <div class="card hide-in-zen">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">📌 Up Next from Your Choice Queue</div>
+          <div class="card-sub">Pin any micro-topic or unit in NMC Topics to control what shows here</div>
+        </div>
+        <button class="btn-sm" onclick="switchTab('queue')">Manage Queue</button>
+      </div>
+      <div id="today-queue-preview"></div>
+    </div>
+
+    <div class="card hide-in-zen">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">🔥 14-Day Consistency</div>
+          <div class="card-sub" id="heat-detail">Tap a day to inspect output logged</div>
+        </div>
+        <div style="display:flex;gap:5px">
+          <button class="btn-sm" onclick="saveCurrentTasksAsDefault()" title="Make today's task list your new auto-reset template">💾 Save Template</button>
+          <button class="btn-sm" onclick="resetTodayChecklist()">↻ Reset</button>
+        </div>
+      </div>
+      <div class="heat-grid" id="heat-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 2: TOPIC-LEVEL NMC SYLLABUS ==================== -->
+  <section id="tab-topics" class="hidden">
+    <div class="card">
+      <div class="card-hdr" style="margin-bottom:8px">
+        <div>
+          <div class="card-title">📚 Official NMC Syllabus (Micro-Topic Control)</div>
+          <div class="card-sub" id="syl-meta-lbl">50 Units · 222 Micro-Topics</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn-sm btn-ok" id="btn-track-mode" onclick="toggleTrackMode()">⚡ Quick Tap</button>
+          <button class="btn-sm" id="btn-exp-all" onclick="toggleExpandAll()">⊞ Expand</button>
+          <button class="btn-sm btn-primary" onclick="openAddUnitSheet()">+ Unit</button>
+        </div>
+      </div>
+
+      <input type="search" id="syl-search" placeholder="Search any micro-topic (e.g., VSEPR, YDSE, Lac Operon, Frog)..." oninput="renderTopics()" style="margin-bottom:8px">
+
+      <div class="filter-row" id="f-sub">
+        <button class="filter-pill active" onclick="setFilterSub('all',this)">All</button>
+        <button class="filter-pill" onclick="setFilterSub('phy',this)">Physics (20)</button>
+        <button class="filter-pill" onclick="setFilterSub('chem',this)">Chemistry (20)</button>
+        <button class="filter-pill" onclick="setFilterSub('bio',this)">Biology (10)</button>
+      </div>
+
+      <div class="form-row" style="margin-bottom:6px">
+        <select id="f-phase" onchange="renderTopics()">
+          <option value="all">All Phases</option>
+          <option value="1">Phase 1 (Core)</option>
+          <option value="2">Phase 2 (Speed-Run)</option>
+          <option value="3">Phase 3 / Custom</option>
+        </select>
+        <select id="f-status" onchange="renderTopics()">
+          <option value="all">All Status</option>
+          <option value="pending">⏳ Incomplete</option>
+          <option value="progress">◐ In Progress</option>
+          <option value="weak">🔴 Weak Flagged</option>
+          <option value="done">✅ Mastered</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <select id="f-mode" onchange="renderTopics()">
+          <option value="all">All Study Modes</option>
+          <option value="full">🧱 Full Lec</option>
+          <option value="oneshot">⚡ One-Shot</option>
+          <option value="ncert">📖 Self NCERT</option>
+        </select>
+        <select id="f-sort" onchange="renderTopics()">
+          <option value="nmc">Sort: Official NMC Order</option>
+          <option value="weight">Sort: Highest Weightage</option>
+          <option value="lowest">Sort: Lowest Mastery %</option>
+          <option value="phase">Sort: Phase 1 First</option>
+        </select>
+      </div>
+      <div class="card-sub" style="margin-top:6px" id="syl-hint">Tap a unit to expand micro-topics · Tap ○→◐→✓ to mark progress</div>
+    </div>
+
+    <div id="units-list"></div>
+  </section>
+
+  <!-- ==================== TAB 3: MY QUEUE, RECALL DRILL, RADAR & RANK LOCK ==================== -->
+  <section id="tab-queue" class="hidden">
+    <div class="seg-bar" id="queue-seg">
+      <button class="active" onclick="setQueueSub('myqueue',this)">📌 My Queue</button>
+      <button onclick="setQueueSub('radar',this)">🔁 Radar <span id="seg-rev-cnt"></span></button>
+      <button onclick="setQueueSub('weak',this)">🔴 Weak <span id="seg-weak-cnt"></span></button>
+      <button onclick="setQueueSub('ranklock',this)">🏆 Rank Lock</button>
+    </div>
+
+    <div id="q-panel-myqueue" class="card">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">📌 Your Custom Study Queue</div>
+          <div class="card-sub">You control the exact order — reorder with ↑ ↓ or push to Today</div>
+        </div>
+        <button class="btn-sm" onclick="switchTab('topics')">+ Pick Topics</button>
+      </div>
+      <div id="my-queue-list"></div>
+    </div>
+
+    <div id="q-panel-radar" class="card hidden">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">🧠 Spaced-Repetition Radar (3 / 7 / 21 Days)</div>
+          <div class="card-sub">Micro-topics due for quick active recall before decay</div>
+        </div>
+        <button class="btn-sm btn-primary" onclick="startRecallDrill('radar')">⚡ Recall Drill</button>
+      </div>
+      <div id="rev-due-list"></div>
+    </div>
+
+    <div id="q-panel-weak" class="card hidden">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">🔴 Weak-Flagged Micro-Topics</div>
+          <div class="card-sub">Flag tough micro-topics in NMC Topics to isolate and conquer them</div>
+        </div>
+        <button class="btn-sm btn-primary" onclick="startRecallDrill('weak')">⚡ Recall Drill</button>
+      </div>
+      <div id="weak-topic-list"></div>
+    </div>
+
+    <div id="q-panel-ranklock" class="card hidden">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">🏆 Phase 3: Rank Lock Milestones</div>
+          <div class="card-sub">Editable final-stretch rapid cycles & full-syllabus mocks</div>
+        </div>
+        <button class="btn-sm btn-primary" onclick="addRankLockItem()">+ Add</button>
+      </div>
+      <div id="rank-lock-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 4: MOCKS & MISTAKE NOTEBOOK ==================== -->
+  <section id="tab-mocks" class="hidden">
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">📈 Mock Score Trajectory (/720)</div>
+          <div class="card-sub" id="mock-summary">Compare CBT vs OMR readiness & accuracy</div>
+        </div>
+      </div>
+      <div id="mock-mode-split" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
+      <div id="mock-chart-box" style="margin-bottom:10px"></div>
+
+      <div class="form-row" style="margin-bottom:6px">
+        <input type="text" id="m-name" placeholder="Mock Name (e.g., PW RTS Mock 1)" style="flex:2">
+        <select id="m-mode" style="flex:0.9">
+          <option value="CBT">💻 CBT</option>
+          <option value="OMR">📝 OMR</option>
+        </select>
+        <input type="date" id="m-date" style="flex:1.2">
+      </div>
+      <div class="form-row" style="margin-bottom:8px">
+        <input type="number" id="m-phy" placeholder="Phy /180" min="-45" max="180">
+        <input type="number" id="m-chem" placeholder="Chem /180" min="-45" max="180">
+        <input type="number" id="m-bio" placeholder="Bio /360" min="-90" max="360">
+        <input type="number" id="m-wrong" placeholder="Wrong Qs" min="0" max="180">
+        <button class="btn-primary" onclick="addMock()">+ Log</button>
+      </div>
+      <div class="table-wrap" id="mock-table-wrap"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">📓 Mistake Notebook</div>
+          <div class="card-sub">Pinpoint your biggest score leaks & drill unfixed mistakes</div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+          <button class="btn-sm btn-primary" onclick="startRecallDrill('mistakes')">⚡ Drill Unfixed</button>
+        </div>
+      </div>
+
+      <div id="mistake-breakdown" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px"></div>
+
+      <div class="filter-row" style="margin-bottom:8px">
+        <button class="filter-pill active" id="mf-unfixed" onclick="setMistakeFilter('unfixed')">Unfixed</button>
+        <button class="filter-pill" id="mf-all" onclick="setMistakeFilter('all')">All</button>
+        <button class="filter-pill" id="mf-fixed" onclick="setMistakeFilter('fixed')">Fixed ✓</button>
+      </div>
+
+      <div class="form-row" style="margin-bottom:6px">
+        <select id="err-sub" style="flex:0.8">
+          <option value="phy">Physics</option>
+          <option value="chem">Chemistry</option>
+          <option value="bio">Biology</option>
+        </select>
+        <input type="text" id="err-chap" placeholder="Topic (e.g., YDSE / VSEPR)" style="flex:1.2">
+        <select id="err-type" style="flex:1.1">
+          <option value="Concept Gap">Concept Gap</option>
+          <option value="NCERT Line">NCERT Line</option>
+          <option value="Silly / Calc">Silly / Calc</option>
+          <option value="Formula Forgot">Formula Forgot</option>
+          <option value="Time Trap">Time Pressure</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin-bottom:10px">
+        <input type="text" id="err-note" placeholder="Exact mistake & 1-line fix..." style="flex:3" onkeydown="if(event.key==='Enter')addMistake()">
+        <button class="btn-primary" style="flex:0.8" onclick="addMistake()">Log</button>
+      </div>
+      <div id="mistake-list"></div>
+    </div>
+  </section>
+
+  <!-- ==================== TAB 5: CONTROL, AUTO-UPDATES & SYNC ==================== -->
+  <section id="tab-control" class="hidden">
+    <!-- Auto-Update Engine -->
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">🚀 Auto-Update Engine</div>
+          <div class="card-sub" id="ver-status-lbl">App v3.1.0 · Syllabus: NMC-2026-Official</div>
+        </div>
+        <div style="display:flex;gap:5px">
+          <button class="btn-sm btn-primary" onclick="checkAppUpdate(true)">🔄 Check Update</button>
+          <button class="btn-sm" onclick="applyAppReload()" title="Clear browser cache and reload latest GitHub Pages file">⚡ Reload</button>
+        </div>
+      </div>
+
+      <div class="vol-box" style="margin-bottom:10px">
+        <div style="font-weight:800;font-size:13px;margin-bottom:4px">1. Live Remote Patch URL (Auto-Updates Syllabus/Config)</div>
+        <div class="card-sub" style="margin-bottom:7px">Optional: Paste a GitHub Raw JSON URL so the app auto-pulls future NMC 2027 updates whenever online.</div>
+        <div class="form-row" style="margin-bottom:6px">
+          <input type="url" id="patch-url" placeholder="https://raw.githubusercontent.com/.../patch.json" onchange="savePatchUrl()">
+          <button class="btn-ok" style="flex:0.45" onclick="fetchRemotePatch(true)">Fetch</button>
+          <button style="flex:0.55" onclick="downloadStarterPatch()">⬇️ Starter patch.json</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer">
+          <input type="checkbox" id="auto-check-chk" style="width:18px;min-height:18px" onchange="savePatchUrl()">
+          Auto-check for updates on app open (when online)
+        </label>
+      </div>
+
+      <div class="vol-box">
+        <div style="font-weight:800;font-size:13px;margin-bottom:4px">2. Paste Future Update Patch (Zero Re-Upload!)</div>
+        <div class="card-sub" style="margin-bottom:7px">Paste any syllabus/target JSON patch here and tap Apply — your checked progress stays 100% intact.</div>
+        <textarea id="patch-json-input" rows="3" placeholder='{"syllabusVersion":"NMC-2027","addTopics":[...],"hideTopics":[...],"settings":{...}}'></textarea>
+        <div class="form-row" style="margin-top:6px">
+          <button class="btn-primary" onclick="applyPastedPatch()">⚡ Apply Update Patch</button>
+          <button onclick="showHiddenTopicsSheet()">👁️ Manage Hidden Topics</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Controls -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:8px">🎛️ Personal Controls & POCO M8 Ergonomics</div>
+      <div class="form-row" style="margin-bottom:8px">
+        <div>
+          <label class="card-sub">NEET Exam Date</label>
+          <input type="date" id="set-exam" onchange="saveSettings()">
+        </div>
+        <div>
+          <label class="card-sub">Target Score (/720)</label>
+          <input type="number" id="set-target" min="300" max="720" onchange="saveSettings()">
+        </div>
+      </div>
+      <div class="form-row" style="margin-bottom:10px">
+        <div>
+          <label class="card-sub">Daily Phy/Chem PYQ Goal</label>
+          <input type="number" id="set-pyq" min="5" max="300" onchange="saveSettings()">
+        </div>
+        <div>
+          <label class="card-sub">Daily Bio MCQ Goal</label>
+          <input type="number" id="set-bio" min="10" max="400" onchange="saveSettings()">
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text);cursor:pointer;padding:6px 0">
+        <input type="checkbox" id="haptic-chk" style="width:18px;min-height:18px" onchange="saveSettings()">
+        Crisp Haptic Tap Feedback on Android (10ms micro-vibe)
+      </label>
+    </div>
+
+    <!-- Backup & Cross-Device Sync -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:4px">💾 Free Backup & Phone ↔ Laptop Sync</div>
+      <div class="card-sub" style="margin-bottom:9px">100% offline auto-save. Download JSON or copy your sync code anytime.</div>
+      <div class="form-row" style="margin-bottom:8px">
+        <button class="btn-primary" onclick="exportJSON()">⬇️ Download Backup</button>
+        <button class="btn-ok" onclick="document.getElementById('import-file').click()">⬆️ Restore File</button>
+        <input type="file" id="import-file" accept=".json" class="hidden" onchange="importJSON(event)">
+        <button onclick="copySyncCode()">📋 Copy Sync Code</button>
+      </div>
+      <details>
+        <summary>📲 Paste Sync Code from Another Device</summary>
+        <div style="margin-top:8px">
+          <textarea id="sync-paste" rows="3" placeholder="Paste sync code here..."></textarea>
+          <button class="btn-ok" style="margin-top:6px" onclick="applySyncCode()">Restore from Code</button>
+        </div>
+      </details>
+      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <span class="card-sub">v3.1.0 · AMOLED True Black · Zero Background Timers</span>
+        <button class="btn-danger btn-sm" onclick="factoryReset()">🗑️ Reset All to 0%</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== MOBILE BOTTOM NAVIGATION (POCO M8 THUMB ZONE) ===== -->
+<nav class="nav-mobile" id="nav-mobile">
+  <button class="active" data-tab="today" onclick="switchTab('today')"><span class="nav-ico">⚡</span>Today</button>
+  <button data-tab="topics" onclick="switchTab('topics')"><span class="nav-ico">📚</span>Topics</button>
+  <button data-tab="queue" onclick="switchTab('queue')"><span class="nav-ico">📌</span>Queue<span class="dot-badge hidden" id="mob-rev-badge">0</span></button>
+  <button data-tab="mocks" onclick="switchTab('mocks')"><span class="nav-ico">📊</span>Mocks</button>
+  <button data-tab="control" onclick="switchTab('control')"><span class="nav-ico">⚙️</span>Control</button>
+</nav>
+
+<!-- ===== UNIVERSAL BOTTOM-SHEET MODAL ===== -->
+<div class="sheet-backdrop" id="sheet-backdrop" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet">
+    <div class="sheet-handle"></div>
+    <div id="sheet-content"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== BASE OFFICIAL NMC SYLLABUS (50 UNITS · 222 MICRO-TOPICS · 180 Qs) ====================
+const APP_VERSION = '3.1.0';
+const BASE_UNITS = [{"id":"pu01","sub":"phy","num":"Unit 1","name":"Physics and Measurement","p":2,"m":"oneshot","pri":"VH","q":2,"topics":[{"id":"pu01_1","t":"Units of measurements, System of Units & SI Units (Fundamental & Derived)"},{"id":"pu01_2","t":"Least count, Significant figures & Errors in measurements"},{"id":"pu01_3","t":"Dimensions of physical quantities, Dimensional analysis & applications"}]},{"id":"pu02","sub":"phy","num":"Unit 2","name":"Kinematics","p":1,"m":"oneshot","pri":"H","q":2,"topics":[{"id":"pu02_1","t":"Frame of reference, Motion in straight line, Speed & Velocity (Avg/Inst)"},{"id":"pu02_2","t":"Uniform & non-uniform motion, Position-time & Velocity-time graphs"},{"id":"pu02_3","t":"Relations for uniformly accelerated motion"},{"id":"pu02_4","t":"Scalars & Vectors: Addition, Subtraction, Unit vector, Resolution, Dot & Cross products"},{"id":"pu02_5","t":"Relative velocity (1D & 2D)"},{"id":"pu02_6","t":"Motion in a plane: Projectile motion & Uniform circular motion"}]},{"id":"pu03","sub":"phy","num":"Unit 3","name":"Laws of Motion","p":1,"m":"full","pri":"H","q":2,"topics":[{"id":"pu03_1","t":"Force & Inertia, Newton's 1st, 2nd & 3rd laws, Momentum & Impulse"},{"id":"pu03_2","t":"Conservation of linear momentum & Equilibrium of concurrent forces"},{"id":"pu03_3","t":"Static, Kinetic & Rolling friction; Laws of friction"},{"id":"pu03_4","t":"Circular motion dynamics: Centripetal force, Level & Banked circular road"}]},{"id":"pu04","sub":"phy","num":"Unit 4","name":"Work, Energy, and Power","p":1,"m":"oneshot","pri":"H","q":2,"topics":[{"id":"pu04_1","t":"Work by constant & variable force, KE & PE, Work-Energy theorem & Power"},{"id":"pu04_2","t":"Potential energy of spring, Conservation of mechanical energy, Conservative/Non-conservative forces"},{"id":"pu04_3","t":"Motion in a vertical circle"},{"id":"pu04_4","t":"Elastic & Inelastic collisions in 1D and 2D"}]},{"id":"pu05","sub":"phy","num":"Unit 5","name":"Rotational Motion","p":1,"m":"full","pri":"VH","q":3,"topics":[{"id":"pu05_1","t":"Centre of mass of two-particle system & rigid body"},{"id":"pu05_2","t":"Moment of force (Torque), Angular momentum & Conservation of angular momentum"},{"id":"pu05_3","t":"Moment of inertia, Radius of gyration & Values for simple geometrical objects"},{"id":"pu05_4","t":"Parallel & Perpendicular axes theorems & applications"},{"id":"pu05_5","t":"Equilibrium of rigid bodies, Rigid body rotation & Equations of rotational motion"}]},{"id":"pu06","sub":"phy","num":"Unit 6","name":"Gravitation","p":2,"m":"oneshot","pri":"M","q":1,"topics":[{"id":"pu06_1","t":"Universal law of gravitation & Variation of g with altitude and depth"},{"id":"pu06_2","t":"Kepler's laws of planetary motion"},{"id":"pu06_3","t":"Gravitational potential energy & Gravitational potential"},{"id":"pu06_4","t":"Escape velocity, Satellite orbital velocity, Time period & Energy"}]},{"id":"pu07","sub":"phy","num":"Unit 7","name":"Properties of Solids and Liquids","p":2,"m":"full","pri":"H","q":3,"topics":[{"id":"pu07_1","t":"Elasticity, Stress-strain curve, Hooke's law, Young's, Bulk & Rigidity modulus"},{"id":"pu07_2","t":"Fluid column pressure, Pascal's law & Effect of gravity on fluid pressure"},{"id":"pu07_3","t":"Viscosity, Stokes' law, Terminal velocity, Streamline/Turbulent flow & Critical velocity"},{"id":"pu07_4","t":"Bernoulli's principle & applications"},{"id":"pu07_5","t":"Surface energy & tension, Angle of contact, Excess pressure (drops/bubbles), Capillary rise"},{"id":"pu07_6","t":"Heat, Temperature, Thermal expansion, Specific heat, Calorimetry & Latent heat"},{"id":"pu07_7","t":"Heat transfer: Conduction, Convection & Radiation"}]},{"id":"pu08","sub":"phy","num":"Unit 8","name":"Thermodynamics (Physics)","p":2,"m":"full","pri":"H","q":2,"topics":[{"id":"pu08_1","t":"Thermal equilibrium, Zeroth law & Concept of temperature"},{"id":"pu08_2","t":"Heat, Work, Internal energy & First law of thermodynamics"},{"id":"pu08_3","t":"Isothermal & Adiabatic processes"},{"id":"pu08_4","t":"Second law of thermodynamics: Reversible & Irreversible processes"}]},{"id":"pu09","sub":"phy","num":"Unit 9","name":"Kinetic Theory of Gases","p":2,"m":"oneshot","pri":"H","q":1,"topics":[{"id":"pu09_1","t":"Equation of state of perfect gas & Work done in compressing a gas"},{"id":"pu09_2","t":"KTG assumptions, Pressure & Kinetic interpretation of temperature (RMS speed)"},{"id":"pu09_3","t":"Degrees of freedom, Law of equipartition of energy & Specific heat capacities"},{"id":"pu09_4","t":"Mean free path & Avogadro's number"}]},{"id":"pu10","sub":"phy","num":"Unit 10","name":"Oscillations and Waves","p":2,"m":"full","pri":"H","q":2,"topics":[{"id":"pu10_1","t":"Periodic motion (T, f), Periodic functions, SHM equation & Phase"},{"id":"pu10_2","t":"Oscillations of a spring, Force constant & Energy in SHM (KE & PE)"},{"id":"pu10_3","t":"Simple pendulum & derivation of time period"},{"id":"pu10_4","t":"Wave motion (Longitudinal/Transverse), Wave speed & Progressive wave equation"},{"id":"pu10_5","t":"Superposition, Reflection, Standing waves (strings & organ pipes, harmonics) & Beats"}]},{"id":"pu11","sub":"phy","num":"Unit 11","name":"Electrostatics","p":1,"m":"full","pri":"VH","q":4,"topics":[{"id":"pu11_1","t":"Electric charges, Conservation, Coulomb's law, Superposition & Continuous distribution"},{"id":"pu11_2","t":"Electric field (point charge, field lines), Dipole field & Torque in uniform E"},{"id":"pu11_3","t":"Electric flux, Gauss's law & applications (wire, plane sheet, spherical shell)"},{"id":"pu11_4","t":"Electric potential (point charge, dipole, system), Equipotential surfaces & PE"},{"id":"pu11_5","t":"Conductors, Insulators, Dielectrics & Electric polarization"},{"id":"pu11_6","t":"Capacitors (Series/Parallel), Parallel plate (with/without dielectric) & Stored energy"}]},{"id":"pu12","sub":"phy","num":"Unit 12","name":"Current Electricity","p":1,"m":"full","pri":"VH","q":4,"topics":[{"id":"pu12_1","t":"Electric current, Drift velocity, Mobility & relation with current"},{"id":"pu12_2","t":"Ohm's law, Resistance, V-I characteristics, Resistivity, Conductivity & Temp dependence"},{"id":"pu12_3","t":"Electrical energy, Power & Series/Parallel resistor combinations"},{"id":"pu12_4","t":"Cell EMF, Potential difference, Internal resistance & Series/Parallel cells"},{"id":"pu12_5","t":"Kirchhoff's laws, Wheatstone bridge & Metre bridge"}]},{"id":"pu13","sub":"phy","num":"Unit 13","name":"Magnetic Effects of Current & Magnetism","p":1,"m":"full","pri":"VH","q":3,"topics":[{"id":"pu13_1","t":"Biot-Savart law (circular loop) & Ampere's law (straight wire, solenoid)"},{"id":"pu13_2","t":"Force on moving charge in uniform B & E fields"},{"id":"pu13_3","t":"Force on current-carrying conductor & between parallel wires (definition of ampere)"},{"id":"pu13_4","t":"Torque on current loop, Moving coil galvanometer, Sensitivity & Ammeter/Voltmeter"},{"id":"pu13_5","t":"Current loop as dipole, Bar magnet as solenoid, Axial/Equatorial field & Torque"},{"id":"pu13_6","t":"Dia-, Para- & Ferromagnetic substances with examples & Temperature effect"}]},{"id":"pu14","sub":"phy","num":"Unit 14","name":"EMI and Alternating Currents","p":2,"m":"full","pri":"H","q":3,"topics":[{"id":"pu14_1","t":"Faraday's law, Induced EMF & current, Lenz's law & Eddy currents"},{"id":"pu14_2","t":"Self inductance & Mutual inductance"},{"id":"pu14_3","t":"Alternating currents: Peak & RMS values, Reactance & Impedance"},{"id":"pu14_4","t":"LCR series circuit, Resonance, Power in AC circuits & Wattless current"},{"id":"pu14_5","t":"AC generator & Transformer"}]},{"id":"pu15","sub":"phy","num":"Unit 15","name":"Electromagnetic Waves","p":2,"m":"oneshot","pri":"M","q":1,"topics":[{"id":"pu15_1","t":"Displacement current, Characteristics & Transverse nature of EM waves"},{"id":"pu15_2","t":"EM spectrum (Radio, Micro, IR, Visible, UV, X-rays, Gamma) & Applications"}]},{"id":"pu16","sub":"phy","num":"Unit 16","name":"Optics (Ray & Wave)","p":2,"m":"full","pri":"VH","q":4,"topics":[{"id":"pu16_1","t":"Reflection, Spherical mirrors, Mirror formula & Magnification"},{"id":"pu16_2","t":"Refraction (plane & spherical surfaces), Total Internal Reflection (TIR) & applications"},{"id":"pu16_3","t":"Thin lens formula, Lens maker's formula, Power & Lenses in contact"},{"id":"pu16_4","t":"Prism refraction; Microscope & Astronomical Telescope (Reflecting/Refracting)"},{"id":"pu16_5","t":"Wavefront, Huygens' principle & Laws of reflection/refraction"},{"id":"pu16_6","t":"Interference, Coherent sources, YDSE & Fringe width"},{"id":"pu16_7","t":"Single-slit diffraction (central max width), Polarization, Brewster's law & Polaroids"}]},{"id":"pu17","sub":"phy","num":"Unit 17","name":"Dual Nature of Matter & Radiation","p":2,"m":"oneshot","pri":"VH","q":1,"topics":[{"id":"pu17_1","t":"Photoelectric effect, Hertz & Lenard's observations"},{"id":"pu17_2","t":"Einstein's photoelectric equation & Particle nature of light"},{"id":"pu17_3","t":"Matter waves & de Broglie relation"}]},{"id":"pu18","sub":"phy","num":"Unit 18","name":"Atoms and Nuclei","p":2,"m":"oneshot","pri":"VH","q":2,"topics":[{"id":"pu18_1","t":"Alpha-particle scattering, Rutherford's model, Bohr model, Energy levels & H-spectrum"},{"id":"pu18_2","t":"Nucleus composition & size, Atomic masses, Mass-energy relation & Mass defect"},{"id":"pu18_3","t":"Binding energy per nucleon curve, Nuclear fission & Nuclear fusion"}]},{"id":"pu19","sub":"phy","num":"Unit 19","name":"Electronic Devices","p":2,"m":"oneshot","pri":"VH","q":2,"topics":[{"id":"pu19_1","t":"Semiconductors, p-n junction diode I-V (Forward/Reverse) & Diode as rectifier"},{"id":"pu19_2","t":"LED, Photodiode, Solar cell & Zener diode as voltage regulator"},{"id":"pu19_3","t":"Logic gates (OR, AND, NOT, NAND, NOR)"}]},{"id":"pu20","sub":"phy","num":"Unit 20","name":"Experimental Skills (18 Practicals)","p":2,"m":"oneshot","pri":"VH","q":1,"topics":[{"id":"pu20_1","t":"Exp 1-2: Vernier calipers (diameter/depth) & Screw gauge (wire/sheet thickness)"},{"id":"pu20_2","t":"Exp 3-4: Simple pendulum (A^2 vs t dissipation) & Metre scale (principle of moments)"},{"id":"pu20_3","t":"Exp 5-7: Young's modulus, Surface tension (capillary/detergents) & Viscosity (Stokes)"},{"id":"pu20_4","t":"Exp 8-9: Speed of sound (resonance tube) & Specific heat (method of mixtures)"},{"id":"pu20_5","t":"Exp 10-12: Resistivity (metre bridge), Ohm's law resistance & Galvanometer (half deflection)"},{"id":"pu20_6","t":"Exp 13-15: Mirror/Lens focal length (parallax), Prism (delta vs i) & Glass slab RI"},{"id":"pu20_7","t":"Exp 16-18: p-n diode curves, Zener breakdown & Component ID (Diode/LED/R/C)"}]},{"id":"cu01","sub":"chem","num":"Unit 1","name":"Some Basic Concepts in Chemistry","p":1,"m":"full","pri":"H","q":2,"topics":[{"id":"cu01_1","t":"Matter, Dalton's atomic theory & Laws of chemical combination"},{"id":"cu01_2","t":"Atomic/Molecular masses, Mole concept, Molar mass & Percentage composition"},{"id":"cu01_3","t":"Empirical & Molecular formulae, Chemical equations & Stoichiometry"}]},{"id":"cu02","sub":"chem","num":"Unit 2","name":"Atomic Structure","p":2,"m":"oneshot","pri":"H","q":2,"topics":[{"id":"cu02_1","t":"EM radiation, Photoelectric effect, H-spectrum, Bohr model (E, r & limitations)"},{"id":"cu02_2","t":"de Broglie relation & Heisenberg uncertainty principle"},{"id":"cu02_3","t":"Quantum model, Orbitals (psi & psi^2 vs r for 1s, 2s), Quantum numbers & Shapes (s, p, d)"},{"id":"cu02_4","t":"Aufbau, Pauli, Hund's rule, Electronic config & Half/Full-filled stability"}]},{"id":"cu03","sub":"chem","num":"Unit 3","name":"Chemical Bonding & Molecular Structure","p":1,"m":"full","pri":"VH","q":4,"topics":[{"id":"cu03_1","t":"Kossel-Lewis approach, Ionic bond formation, Factors & Lattice enthalpy"},{"id":"cu03_2","t":"Covalent bond, Electronegativity, Fajan's rule & Dipole moment"},{"id":"cu03_3","t":"VSEPR theory & Shapes of simple molecules"},{"id":"cu03_4","t":"VBT, Hybridization (s, p, d orbitals) & Resonance"},{"id":"cu03_5","t":"MOT: LCAO, sigma/pi bonds, Homonuclear diatomics, Bond order/length/energy"},{"id":"cu03_6","t":"Metallic bonding & Hydrogen bonding (applications)"}]},{"id":"cu04","sub":"chem","num":"Unit 4","name":"Chemical Thermodynamics","p":1,"m":"full","pri":"VH","q":2,"topics":[{"id":"cu04_1","t":"System/Surroundings, Extensive/Intensive, State functions & Processes"},{"id":"cu04_2","t":"First law: Work, Heat, dU, dH & Molar heat capacity"},{"id":"cu04_3","t":"Hess's law & Enthalpies (bond, combustion, formation, atomization, sublimation, hydration, etc.)"},{"id":"cu04_4","t":"Second law: Spontaneity, dS (universe), dG (system), dG0 & Equilibrium constant"}]},{"id":"cu05","sub":"chem","num":"Unit 5","name":"Solutions","p":1,"m":"full","pri":"H","q":2,"topics":[{"id":"cu05_1","t":"Concentration terms: Molality, Molarity, Mole fraction & % (v/v, w/w)"},{"id":"cu05_2","t":"Vapour pressure, Raoult's law, Ideal & Non-ideal solutions (plots)"},{"id":"cu05_3","t":"Colligative properties: RLVP, dTb, dTf & Osmotic pressure"},{"id":"cu05_4","t":"Molar mass determination, Abnormal molar mass & van't Hoff factor"}]},{"id":"cu06","sub":"chem","num":"Unit 6","name":"Equilibrium (Chemical & Ionic)","p":2,"m":"full","pri":"H","q":3,"topics":[{"id":"cu06_1","t":"Dynamic equilibrium, Physical equilibria & Henry's law"},{"id":"cu06_2","t":"Chemical equilibrium: Kp & Kc, dG/dG0 significance & Le Chatelier's principle"},{"id":"cu06_3","t":"Ionic: Electrolytes, Arrhenius/Bronsted-Lowry/Lewis acids-bases & Ionization constants"},{"id":"cu06_4","t":"Ionization of water, pH scale, Common ion effect & Salt hydrolysis"},{"id":"cu06_5","t":"Solubility product (Ksp) of sparingly soluble salts & Buffer solutions"}]},{"id":"cu07","sub":"chem","num":"Unit 7","name":"Redox Reactions & Electrochemistry","p":1,"m":"full","pri":"VH","q":3,"topics":[{"id":"cu07_1","t":"Redox reactions, Oxidation number rules & Balancing redox equations"},{"id":"cu07_2","t":"Electrolytic conductance, Molar conductivity vs conc & Kohlrausch's law"},{"id":"cu07_3","t":"Electrolytic & Galvanic cells, Standard electrode potential & Cell EMF"},{"id":"cu07_4","t":"Nernst equation, dG & E0 relation, Dry cell, Lead accumulator & Fuel cells"}]},{"id":"cu08","sub":"chem","num":"Unit 8","name":"Chemical Kinetics","p":2,"m":"oneshot","pri":"H","q":2,"topics":[{"id":"cu08_1","t":"Rate of reaction, Factors, Elementary/Complex reactions, Order & Molecularity"},{"id":"cu08_2","t":"Rate law, Rate constant units, Zero & First-order equations & Half-lives"},{"id":"cu08_3","t":"Temperature effect, Arrhenius theory, Activation energy & Collision theory"}]},{"id":"cu09","sub":"chem","num":"Unit 9","name":"Classification of Elements & Periodicity","p":2,"m":"oneshot","pri":"H","q":1,"topics":[{"id":"cu09_1","t":"Modern periodic law, Present periodic table & s, p, d, f block classification"},{"id":"cu09_2","t":"Periodic trends: Atomic/Ionic radii, IE, Electron gain enthalpy, Valence, OS & Reactivity"}]},{"id":"cu10","sub":"chem","num":"Unit 10","name":"p-Block Elements (Groups 13-18)","p":2,"m":"oneshot","pri":"H","q":2,"topics":[{"id":"cu10_1","t":"Groups 13 & 14: Electronic config, General trends & Unique 1st-element behaviour"},{"id":"cu10_2","t":"Groups 15 & 16: Electronic config, General trends & Unique 1st-element behaviour"},{"id":"cu10_3","t":"Groups 17 & 18: Electronic config, General trends & Unique 1st-element behaviour"}]},{"id":"cu11","sub":"chem","num":"Unit 11","name":"d- and f-Block Elements","p":2,"m":"oneshot","pri":"H","q":2,"topics":[{"id":"cu11_1","t":"3d Transition trends: Config, Radii, IE, OS, Colour, Magnetism, Catalysis, Alloys, Interstitials"},{"id":"cu11_2","t":"Preparation, properties & uses of K2Cr2O7 and KMnO4"},{"id":"cu11_3","t":"Lanthanoids (config, OS, lanthanoid contraction) & Actinoids (config, OS)"}]},{"id":"cu12","sub":"chem","num":"Unit 12","name":"Co-ordination Compounds","p":2,"m":"full","pri":"VH","q":3,"topics":[{"id":"cu12_1","t":"Werner's theory, Ligands, Coordination number, Denticity, Chelation & IUPAC naming"},{"id":"cu12_2","t":"Isomerism in coordination compounds"},{"id":"cu12_3","t":"Bonding: VBT & Crystal Field Theory (CFT), Colour & Magnetic properties"},{"id":"cu12_4","t":"Importance in qualitative analysis, metal extraction & biological systems"}]},{"id":"cu13","sub":"chem","num":"Unit 13","name":"Purification & Characterisation of Organic","p":2,"m":"oneshot","pri":"M","q":1,"topics":[{"id":"cu13_1","t":"Purification: Crystallization, Sublimation, Distillation, Extraction & Chromatography"},{"id":"cu13_2","t":"Qualitative analysis: Detection of N, S, P & Halogens"},{"id":"cu13_3","t":"Quantitative analysis (C, H, N, X, S, P) & Empirical/Molecular formula numericals"}]},{"id":"cu14","sub":"chem","num":"Unit 14","name":"Some Basic Principles of Organic (GOC)","p":1,"m":"full","pri":"VH","q":3,"topics":[{"id":"cu14_1","t":"Tetravalency, Hybridization (s & p), Functional groups, Homologous series & IUPAC/Trivial naming"},{"id":"cu14_2","t":"Structural & Stereoisomerism"},{"id":"cu14_3","t":"Bond fission, Carbocations, Carbanions, Free radicals, Electrophiles & Nucleophiles"},{"id":"cu14_4","t":"Electronic displacements: Inductive, Electromeric, Resonance & Hyperconjugation"},{"id":"cu14_5","t":"Common organic reaction types: Substitution, Addition, Elimination & Rearrangement"}]},{"id":"cu15","sub":"chem","num":"Unit 15","name":"Hydrocarbons","p":2,"m":"full","pri":"H","q":3,"topics":[{"id":"cu15_1","t":"Alkanes: Conformations (Sawhorse & Newman of ethane) & Halogenation mechanism"},{"id":"cu15_2","t":"Alkenes: Geometrical isomerism, Electrophilic addition (Markovnikov/Peroxide), Ozonolysis & Polymerization"},{"id":"cu15_3","t":"Alkynes: Acidic character, Addition reactions & Polymerization"},{"id":"cu15_4","t":"Aromatic: Benzene structure, Aromaticity, Electrophilic substitution (Halogenation, Nitration, Friedel-Crafts) & Directive influence"}]},{"id":"cu16","sub":"chem","num":"Unit 16","name":"Organic Compounds Containing Halogens","p":2,"m":"full","pri":"H","q":2,"topics":[{"id":"cu16_1","t":"Preparation, Properties, C-X bond nature & Substitution reaction mechanisms"},{"id":"cu16_2","t":"Uses & environmental effects of Chloroform, Iodoform, Freons & DDT"}]},{"id":"cu17","sub":"chem","num":"Unit 17","name":"Organic Compounds Containing Oxygen","p":2,"m":"full","pri":"VH","q":4,"topics":[{"id":"cu17_1","t":"Alcohols: Identification (1°, 2°, 3°), Preparation, Properties & Dehydration mechanism"},{"id":"cu17_2","t":"Phenols: Acidic nature, Electrophilic substitution, Reimer-Tiemann; Ethers structure"},{"id":"cu17_3","t":"Aldehydes & Ketones: >C=O reactivity, Nucleophilic addition (HCN, NH3 deriv., Grignard), Oxidation, Wolff-Kishner & Clemmensen"},{"id":"cu17_4","t":"Alpha-H acidity, Aldol condensation, Cannizzaro, Haloform & Chemical tests"},{"id":"cu17_5","t":"Carboxylic Acids: Acidic strength & factors affecting it"}]},{"id":"cu18","sub":"chem","num":"Unit 18","name":"Organic Compounds Containing Nitrogen","p":2,"m":"full","pri":"H","q":2,"topics":[{"id":"cu18_1","t":"Amines: Nomenclature, Classification, Structure, Identification (1°/2°/3°) & Basic character"},{"id":"cu18_2","t":"Diazonium salts: Importance in synthetic organic chemistry"}]},{"id":"cu19","sub":"chem","num":"Unit 19","name":"Biomolecules (Chemistry)","p":2,"m":"oneshot","pri":"M","q":1,"topics":[{"id":"cu19_1","t":"Carbohydrates: Aldoses/Ketoses, Glucose, Fructose, Sucrose, Lactose & Maltose"},{"id":"cu19_2","t":"Proteins: Alpha-amino acids, Peptide bond, 1°/2°/3°/4° structure, Denaturation & Enzymes"},{"id":"cu19_3","t":"Vitamins (classification/functions), Nucleic acids (DNA/RNA) & Hormones"}]},{"id":"cu20","sub":"chem","num":"Unit 20","name":"Principles Related to Practical Chemistry","p":2,"m":"oneshot","pri":"M","q":1,"topics":[{"id":"cu20_1","t":"Detection of extra elements (N, S, X) & Functional groups (-OH, >CO, -COOH, -NH2)"},{"id":"cu20_2","t":"Preparation: Mohr's salt, Potash alum, Acetanilide, p-Nitroacetanilide, Aniline yellow, Iodoform"},{"id":"cu20_3","t":"Titrimetric: Acid-base indicators, Oxalic acid vs KMnO4 & Mohr's salt vs KMnO4"},{"id":"cu20_4","t":"Qualitative salt analysis: Cations (Pb2+, Cu2+, Al3+, Fe3+, Zn2+, Ni2+, Ca2+, Ba2+, Mg2+, NH4+) & Anions (CO3 2-, S2-, SO4 2-, NO3-, NO2-, Cl-, Br-, I-)"},{"id":"cu20_5","t":"Experiments: dH solution CuSO4, dH neutralization, Lyophilic/Lyophobic sols & I- + H2O2 kinetics"}]},{"id":"bu01","sub":"bio","num":"Unit 1","name":"Diversity in Living World","p":2,"m":"oneshot","pri":"H","q":9,"topics":[{"id":"bu01_1","t":"Living World: Biodiversity, Taxonomy & Systematics, Species, Taxonomic hierarchy & Binomial nomenclature"},{"id":"bu01_2","t":"Five Kingdom Classification: Monera, Protista & Fungi (major groups)"},{"id":"bu01_3","t":"Lichens, Viruses & Viroids"},{"id":"bu01_4","t":"Plant Kingdom: Algae, Bryophytes, Pteridophytes & Gymnosperms (features & examples)"},{"id":"bu01_5","t":"Animal Kingdom: Non-chordates (up to phyla) — salient features & examples"},{"id":"bu01_6","t":"Animal Kingdom: Chordates (up to classes) — salient features & examples"}]},{"id":"bu02","sub":"bio","num":"Unit 2","name":"Structural Organisation in Animals & Plants","p":2,"m":"oneshot","pri":"VH","q":8,"topics":[{"id":"bu02_1","t":"Plant Morphology: Root, Stem, Leaf & Modifications"},{"id":"bu02_2","t":"Inflorescence (Cymose & Racemose), Flower, Fruit & Seed"},{"id":"bu02_3","t":"NMC Plant Families: Malvaceae, Cruciferae, Leguminosae, Compositae & Gramineae"},{"id":"bu02_4","t":"Plant Tissues & Anatomy of Root, Stem & Leaf"},{"id":"bu02_5","t":"Animal Tissues (Epithelial, Connective, Muscular, Neural)"},{"id":"bu02_6","t":"Frog (Brief account): Morphology & Digestive, Circulatory, Respiratory, Nervous & Reproductive systems"}]},{"id":"bu03","sub":"bio","num":"Unit 3","name":"Cell Structure and Function","p":1,"m":"full","pri":"VH","q":9,"topics":[{"id":"bu03_1","t":"Cell theory, Prokaryotic vs Eukaryotic, Plant vs Animal cell, Cell envelope, Membrane & Wall"},{"id":"bu03_2","t":"Endomembrane system (ER, Golgi, Lysosomes, Vacuoles), Mitochondria, Ribosomes, Plastids & Microbodies"},{"id":"bu03_3","t":"Cytoskeleton, Cilia, Flagella, Centrioles & Nucleus (membrane, chromatin, nucleolus)"},{"id":"bu03_4","t":"Biomolecules: Structure & function of Proteins, Carbohydrates, Lipids & Nucleic acids"},{"id":"bu03_5","t":"Enzymes: Types, Properties, Enzyme action, Classification & Nomenclature"},{"id":"bu03_6","t":"Cell Cycle, Mitosis, Meiosis & their significance"}]},{"id":"bu04","sub":"bio","num":"Unit 4","name":"Plant Physiology","p":2,"m":"full","pri":"H","q":7,"topics":[{"id":"bu04_1","t":"Photosynthesis: Site, Pigments, Light reaction (Cyclic/Non-cyclic) & Chemiosmotic hypothesis"},{"id":"bu04_2","t":"Biosynthetic phase: C3 & C4 pathways, Photorespiration & Factors affecting photosynthesis"},{"id":"bu04_3","t":"Cellular Respiration: Glycolysis, Anaerobic fermentation, TCA cycle & ETS"},{"id":"bu04_4","t":"ATP generation count, Amphibolic pathway & Respiratory Quotient (RQ)"},{"id":"bu04_5","t":"Plant Growth: Seed germination, Growth phases/rates, Differentiation/De-/Re-differentiation"},{"id":"bu04_6","t":"Plant Growth Regulators (PGRs): Auxin, Gibberellin, Cytokinin, Ethylene & ABA"}]},{"id":"bu05","sub":"bio","num":"Unit 5","name":"Human Physiology","p":1,"m":"full","pri":"VH","q":13,"topics":[{"id":"bu05_1","t":"Breathing: Human respiratory system, Mechanism, Gas exchange/transport, Volumes, Regulation & Disorders"},{"id":"bu05_2","t":"Body Fluids: Blood composition, Blood groups, Coagulation, Lymph & Heart/Vessels structure"},{"id":"bu05_3","t":"Circulation: Cardiac cycle, Output, ECG, Double circulation, Regulation & Disorders"},{"id":"bu05_4","t":"Excretion: Modes, Human excretory system, Urine formation, Osmoregulation, RAAS/ANF/ADH & Disorders/Dialysis"},{"id":"bu05_5","t":"Locomotion: Movement types, Skeletal muscle proteins & contraction, Skeletal system, Joints & Disorders"},{"id":"bu05_6","t":"Neural Control: Neuron/Nerves, CNS/PNS/Visceral NS, Generation & conduction of nerve impulse"},{"id":"bu05_7","t":"Chemical Coordination: Endocrine glands, Hormone action mechanism & Hypo/Hyper disorders"}]},{"id":"bu06","sub":"bio","num":"Unit 6","name":"Reproduction","p":1,"m":"full","pri":"VH","q":10,"topics":[{"id":"bu06_1","t":"Flowering Plants: Flower structure, Male & Female gametophytes, Pollination & Outbreeding devices"},{"id":"bu06_2","t":"Pollen-pistil interaction, Double fertilization, Endosperm/Embryo/Seed/Fruit, Apomixis, Parthenocarpy & Polyembryony"},{"id":"bu06_3","t":"Human Repro: Male & Female systems, Testis/Ovary microscopic anatomy, Spermatogenesis & Oogenesis"},{"id":"bu06_4","t":"Menstrual cycle, Fertilization, Blastocyst, Implantation, Pregnancy, Placenta, Parturition & Lactation"},{"id":"bu06_5","t":"Reproductive Health: STDs, Birth control/Contraception, MTP, Amniocentesis & ARTs (IVF, ZIFT, GIFT)"}]},{"id":"bu07","sub":"bio","num":"Unit 7","name":"Genetics and Evolution","p":1,"m":"full","pri":"VH","q":15,"topics":[{"id":"bu07_1","t":"Mendelian Inheritance & Deviations (Incomplete, Co-dominance, Multiple alleles, Pleiotropy, Polygenic)"},{"id":"bu07_2","t":"Chromosomal theory, Linkage & Crossing over, Sex determination (Humans, Birds, Honey bee)"},{"id":"bu07_3","t":"Sex-linked (Haemophilia, Colour blindness), Mendelian (Thalassemia) & Chromosomal disorders (Down's, Turner's, Klinefelter's)"},{"id":"bu07_4","t":"Molecular Basis: Search for genetic material, DNA/RNA structure, Packaging & Replication"},{"id":"bu07_5","t":"Central Dogma: Transcription, Genetic code, Translation & Protein biosynthesis"},{"id":"bu07_6","t":"Gene regulation (Lac Operon), Human Genome Project & DNA fingerprinting"},{"id":"bu07_7","t":"Evolution: Origin of life, Evidences, Darwinism & Modern Synthetic theory"},{"id":"bu07_8","t":"Mutation/Recombination, Natural selection types, Gene flow/drift, Hardy-Weinberg, Adaptive radiation & Human evolution"}]},{"id":"bu08","sub":"bio","num":"Unit 8","name":"Biology and Human Welfare","p":2,"m":"oneshot","pri":"H","q":5,"topics":[{"id":"bu08_1","t":"Human Diseases: Malaria, Filariasis, Ascariasis, Typhoid, Pneumonia, Cold, Amoebiasis, Ringworm, Dengue, Chikungunya"},{"id":"bu08_2","t":"Basic Immunology, Vaccines, Cancer, HIV & AIDS"},{"id":"bu08_3","t":"Adolescence, Drug, Alcohol & Tobacco abuse"},{"id":"bu08_4","t":"Microbes: Household food, Industrial production, Sewage treatment, Energy, Biocontrol & Biofertilizers"}]},{"id":"bu09","sub":"bio","num":"Unit 9","name":"Biotechnology and Its Applications","p":2,"m":"full","pri":"VH","q":6,"topics":[{"id":"bu09_1","t":"Principles & Process: Genetic engineering & Recombinant DNA technology"},{"id":"bu09_2","t":"Health & Agriculture Applications: Human insulin, Vaccines, Gene therapy, Bt crops & Transgenic animals"},{"id":"bu09_3","t":"Biosafety issues, Biopiracy & Patents"}]},{"id":"bu10","sub":"bio","num":"Unit 10","name":"Ecology and Environment","p":2,"m":"oneshot","pri":"VH","q":8,"topics":[{"id":"bu10_1","t":"Organisms & Populations: Attributes (growth, birth/death, age) & Interactions (Mutualism, Competition, Predation, Parasitism)"},{"id":"bu10_2","t":"Ecosystem: Patterns, Components, Productivity, Decomposition, Energy flow & Ecological pyramids"},{"id":"bu10_3","t":"Biodiversity: Patterns, Importance, Loss, Hotspots, Endangered/Extinction & Red Data Book"},{"id":"bu10_4","t":"Conservation: Biosphere reserves, National parks, Sanctuaries & Sacred Groves"}]}];
+const STORAGE_KEY = 'neet2027_cmd_v3'; // Same key as v3.0.0 for 100% seamless zero-loss upgrade!
+const LEGACY_V2_KEY = 'neet2027_cmd_v2';
+const MS_W = { lec: 0.25, ncert: 0.25, pyq: 0.30, rev: 0.20 };
+
+const INITIAL_TEMPLATES = [
+  { id: 'd1', text: 'Core Phy/Chem Problem Solving + 40 PYQs', sub: 'phy', slot: 'locked', done: false },
+  { id: 'd2', text: 'Bio NCERT Micro-Topics Line-by-Line + 80 MCQs', sub: 'bio', slot: 'locked', done: false },
+  { id: 'd3', text: 'Audit Mistake Notebook & Weak Topics', sub: 'gen', slot: 'locked', done: false },
+  { id: 'f1', text: 'Complete 1 Full Lecture / One-Shot Block', sub: 'chem', slot: 'flex', done: false },
+  { id: 'f2', text: 'Timed Mixed MCQ Drill (Sun = 2–5 PM CBT/OMR Mock)', sub: 'gen', slot: 'flex', done: false },
+  { id: 'f3', text: 'Night Scan: Phy Formulas + Inorganic NCERT + Name Reactions', sub: 'chem', slot: 'flex', done: false }
+];
+
+const INITIAL_RANK_LOCK = [
+  { id: 'rl1', label: 'Bio NCERT Rapid Cycle #1 (All 10 Units)', done: false },
+  { id: 'rl2', label: 'Bio NCERT Rapid Cycle #2 (Diagrams, Tables & Plant Families)', done: false },
+  { id: 'rl3', label: 'Bio NCERT Rapid Cycle #3 (Final 10-Day Sprint)', done: false },
+  { id: 'rl4', label: 'Chem Inorganic NCERT + Name Reactions Cycle #1', done: false },
+  { id: 'rl5', label: 'Chem Inorganic NCERT + Name Reactions Cycle #2', done: false },
+  { id: 'rl6', label: 'Physics Complete Formula Sheet + 18 Experimental Skills Audit', done: false },
+  { id: 'rl7', label: '15-Year PYQ Mistake Notebook 100% Cleared', done: false }
+];
+
+// ==================== IST-SAFE LOCAL DATE & HAPTIC HELPERS ====================
+function localDateStr(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+function parseLocalDate(str) {
+  const [y, m, d] = (str || localDateStr()).split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+function daysBetween(strA, strB) {
+  return Math.round((parseLocalDate(strB) - parseLocalDate(strA)) / 86400000);
+}
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function buzz(ms = 10) {
+  if (state && state.settings && state.settings.haptics && navigator.vibrate) {
+    try { navigator.vibrate(ms); } catch (e) {}
+  }
+}
+
+// ==================== STATE ENGINE + V2/V3.0 ZERO-LOSS MIGRATION ====================
+function defaultState() {
+  return {
+    v: 3,
+    lastSeenVersion: APP_VERSION,
+    syllabusVersion: 'NMC-2026-Official',
+    theme: 'amoled',
+    trackMode: 'quick',
+    hudExpanded: false,
+    settings: {
+      examDate: '2027-05-02',
+      targetScore: 650,
+      pyqGoal: 40,
+      bioGoal: 80,
+      haptics: true,
+      patchUrl: '',
+      autoCheckUpdates: true,
+      lastUpdateCheck: ''
+    },
+    unitOverrides: {},
+    customUnits: [],
+    customTopics: {},
+    hiddenTopics: {},
+    topicProgress: {},
+    myQueue: [],
+    dailyTemplate: INITIAL_TEMPLATES.map(x => ({...x})),
+    daily: {
+      date: localDateStr(),
+      pyq: 0,
+      bio: 0,
+      tasks: INITIAL_TEMPLATES.map(x => ({...x}))
+    },
+    history: {},
+    mocks: [],
+    mistakes: [],
+    rankLock: INITIAL_RANK_LOCK.map(x => ({...x}))
+  };
+}
+
+let state = loadState();
+let activeTab = 'today';
+let queueSub = 'myqueue';
+let fSub = 'all';
+let mistakeFilter = 'unfixed';
+let expandedUnits = {};
+let allExpanded = false;
+let drillSession = null; // { mode, items, idx }
+let toastTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const base = defaultState();
+      const st = {
+        ...base,
+        ...parsed,
+        lastSeenVersion: parsed.lastSeenVersion || '3.0.0',
+        settings: { ...base.settings, ...(parsed.settings || {}) },
+        unitOverrides: parsed.unitOverrides || {},
+        customUnits: Array.isArray(parsed.customUnits) ? parsed.customUnits : [],
+        customTopics: parsed.customTopics || {},
+        hiddenTopics: parsed.hiddenTopics || {},
+        topicProgress: parsed.topicProgress || {},
+        myQueue: Array.isArray(parsed.myQueue) ? parsed.myQueue : [],
+        dailyTemplate: Array.isArray(parsed.dailyTemplate) && parsed.dailyTemplate.length ? parsed.dailyTemplate : base.dailyTemplate,
+        history: parsed.history || {},
+        mocks: Array.isArray(parsed.mocks) ? parsed.mocks : [],
+        mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+        rankLock: Array.isArray(parsed.rankLock) && parsed.rankLock.length ? parsed.rankLock : base.rankLock,
+        daily: parsed.daily && Array.isArray(parsed.daily.tasks) ? parsed.daily : base.daily
+      };
+      rolloverIfNewDay(st);
+      return st;
+    }
+    const oldRaw = localStorage.getItem(LEGACY_V2_KEY);
+    const fresh = defaultState();
+    if (oldRaw) {
+      const old = JSON.parse(oldRaw);
+      fresh.lastSeenVersion = '2.0.0';
+      if (old.theme) fresh.theme = old.theme;
+      if (old.settings) fresh.settings = { ...fresh.settings, ...old.settings };
+      if (old.history) fresh.history = old.history;
+      if (Array.isArray(old.mocks)) fresh.mocks = old.mocks.map(m => ({ mode: 'OMR', ...m }));
+      if (Array.isArray(old.mistakes)) fresh.mistakes = old.mistakes;
+      if (old.daily && old.daily.date === fresh.daily.date) fresh.daily = old.daily;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+    }
+    return fresh;
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+function rolloverIfNewDay(st) {
+  const today = localDateStr();
+  if (st.daily.date && st.daily.date !== today) {
+    const prev = st.daily.date;
+    const doneTasks = st.daily.tasks.filter(t => t.done).length;
+    const totalTasks = st.daily.tasks.length;
+    if (st.daily.pyq > 0 || st.daily.bio > 0 || doneTasks > 0) {
+      st.history[prev] = { pyq: st.daily.pyq, bio: st.daily.bio, doneTasks, totalTasks };
+    }
+    st.daily = {
+      date: today,
+      pyq: 0,
+      bio: 0,
+      tasks: st.dailyTemplate.map(t => ({ ...t, done: false }))
+    };
+  }
+}
+
+function save() {
+  const today = localDateStr();
+  const doneTasks = state.daily.tasks.filter(t => t.done).length;
+  const totalTasks = state.daily.tasks.length;
+  if (state.daily.pyq > 0 || state.daily.bio > 0 || doneTasks > 0) {
+    state.history[today] = { pyq: state.daily.pyq, bio: state.daily.bio, doneTasks, totalTasks };
+  } else {
+    delete state.history[today];
+  }
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    toast('Storage full — download a backup!');
+  }
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// ==================== MERGED EFFECTIVE SYLLABUS RESOLVER ====================
+function getEffectiveUnits() {
+  const all = [...BASE_UNITS, ...state.customUnits];
+  return all.map(u => {
+    const ov = state.unitOverrides[u.id] || {};
+    const extra = state.customTopics[u.id] || [];
+    const mergedTopics = [...u.topics, ...extra].filter(tp => !state.hiddenTopics[tp.id]);
+    return { ...u, ...ov, topics: mergedTopics };
+  });
+}
+
+function getTopicProg(tid) {
+  return state.topicProgress[tid] || { lec: false, ncert: false, pyq: false, rev: false, weak: false, note: '', touched: '', lastRev: '', revCount: 0 };
+}
+
+function topicFraction(tid) {
+  const p = getTopicProg(tid);
+  let w = 0;
+  if (p.lec) w += MS_W.lec;
+  if (p.ncert) w += MS_W.ncert;
+  if (p.pyq) w += MS_W.pyq;
+  if (p.rev) w += MS_W.rev;
+  return w;
+}
+
+function unitFraction(unit) {
+  if (!unit.topics.length) return 0;
+  let sum = 0;
+  for (const tp of unit.topics) sum += topicFraction(tp.id);
+  return sum / unit.topics.length;
+}
+
+function computeStats() {
+  const units = getEffectiveUnits();
+  let totalQ = 0, earnedQ = 0, totalTopics = 0, doneTopics = 0, revDue = 0, weakCnt = 0;
+  const sub = { phy: { t: 0, e: 0 }, chem: { t: 0, e: 0 }, bio: { t: 0, e: 0 } };
+  const today = localDateStr();
+
+  for (const u of units) {
+    const uf = unitFraction(u);
+    const q = Number(u.q) || 0;
+    totalQ += q;
+    earnedQ += q * uf;
+    if (sub[u.sub]) { sub[u.sub].t += q; sub[u.sub].e += q * uf; }
+    for (const tp of u.topics) {
+      totalTopics++;
+      const frac = topicFraction(tp.id);
+      if (frac >= 0.99) doneTopics++;
+      const p = getTopicProg(tp.id);
+      if (p.weak) weakCnt++;
+      const baseDate = p.lastRev || p.touched;
+      if (baseDate && frac > 0) {
+        const gap = daysBetween(baseDate, today);
+        const thresh = p.revCount >= 2 ? 21 : p.revCount === 1 ? 7 : 3;
+        if (gap >= thresh) revDue++;
+      }
+    }
+  }
+
+  const pct = totalQ ? (earnedQ / totalQ) * 100 : 0;
+  const score = totalQ ? Math.round((earnedQ / totalQ) * 720) : 0;
+  const phyM = sub.phy.t ? Math.round((sub.phy.e / sub.phy.t) * 180) : 0;
+  const chemM = sub.chem.t ? Math.round((sub.chem.e / sub.chem.t) * 180) : 0;
+  const bioM = sub.bio.t ? Math.round((sub.bio.e / sub.bio.t) * 360) : 0;
+
+  let streak = 0;
+  const cur = new Date();
+  let key = localDateStr(cur);
+  if (!state.history[key]) { cur.setDate(cur.getDate() - 1); key = localDateStr(cur); }
+  while (state.history[key]) {
+    const h = state.history[key];
+    if (h.doneTasks > 0 || h.pyq >= 10 || h.bio >= 20) {
+      streak++;
+      cur.setDate(cur.getDate() - 1);
+      key = localDateStr(cur);
+    } else break;
+  }
+
+  // Lifetime & 7-day solved question volume
+  let lifePyq = 0, lifeBio = 0, weekQs = 0, activeDays = 0;
+  for (const [dt, h] of Object.entries(state.history)) {
+    const p = Number(h.pyq) || 0;
+    const b = Number(h.bio) || 0;
+    lifePyq += p;
+    lifeBio += b;
+    if (p > 0 || b > 0) activeDays++;
+    const diff = daysBetween(dt, today);
+    if (diff >= 0 && diff < 7) weekQs += (p + b);
+  }
+
+  return { pct, score, phyM, chemM, bioM, totalTopics, doneTopics, revDue, weakCnt, streak, lifePyq, lifeBio, weekQs, activeDays };
+}
+
+// ==================== HUD RENDER ====================
+function toggleHudExpand() {
+  state.hudExpanded = !state.hudExpanded;
+  save(); applyHudExpand();
+}
+function applyHudExpand() {
+  document.getElementById('hud-details').classList.toggle('collapsed', !state.hudExpanded);
+  document.getElementById('hud-chev').textContent = state.hudExpanded ? '▴' : '▾';
+}
+
+function renderHUD() {
+  const s = computeStats();
+  const daysLeft = Math.max(0, daysBetween(localDateStr(), state.settings.examDate));
+
+  document.getElementById('hud-pct-mini').textContent = s.pct.toFixed(1) + '%';
+  document.getElementById('hud-score-mini').textContent = `${s.score}/720`;
+  document.getElementById('hud-days-mini').textContent = `${daysLeft}d`;
+
+  document.getElementById('hud-pct').textContent = s.pct.toFixed(1) + '%';
+  document.getElementById('hud-pct-bar').style.width = s.pct.toFixed(1) + '%';
+  document.getElementById('hud-score').textContent = `${s.score}/720`;
+  document.getElementById('hud-target-lbl').textContent = `Target: ${state.settings.targetScore}`;
+  document.getElementById('hud-topics-done').textContent = `${s.doneTopics}/${s.totalTopics}`;
+  document.getElementById('hud-exam-lbl').textContent = state.settings.examDate;
+  document.getElementById('hud-streak').textContent = `${s.streak} d`;
+
+  const tTotal = state.daily.tasks.length + 2;
+  let tDone = state.daily.tasks.filter(t => t.done).length;
+  if (state.daily.pyq >= state.settings.pyqGoal) tDone++;
+  if (state.daily.bio >= state.settings.bioGoal) tDone++;
+  document.getElementById('hud-today-stat').textContent = `Today: ${tTotal ? Math.round((tDone/tTotal)*100) : 0}%`;
+
+  document.getElementById('hud-phy-txt').textContent = `${s.phyM}/180`;
+  document.getElementById('hud-phy-bar').style.width = ((s.phyM/180)*100).toFixed(1) + '%';
+  document.getElementById('hud-chem-txt').textContent = `${s.chemM}/180`;
+  document.getElementById('hud-chem-bar').style.width = ((s.chemM/180)*100).toFixed(1) + '%';
+  document.getElementById('hud-bio-txt').textContent = `${s.bioM}/360`;
+  document.getElementById('hud-bio-bar').style.width = ((s.bioM/360)*100).toFixed(1) + '%';
+
+  const mb = document.getElementById('mob-rev-badge');
+  if (s.revDue > 0) { mb.textContent = s.revDue; mb.classList.remove('hidden'); }
+  else mb.classList.add('hidden');
+}
+
+// ==================== TAB 1: TODAY ====================
+function renderToday() {
+  const today = localDateStr();
+  const s = computeStats();
+  document.getElementById('today-date-label').textContent =
+    parseLocalDate(today).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+
+  const pyqG = Number(state.settings.pyqGoal) || 40;
+  const bioG = Number(state.settings.bioGoal) || 80;
+  document.getElementById('vol-pyq-cur').textContent = state.daily.pyq;
+  document.getElementById('vol-pyq-goal').textContent = pyqG;
+  document.getElementById('vol-pyq-bar').style.width = Math.min(100, (state.daily.pyq / pyqG) * 100) + '%';
+
+  document.getElementById('vol-bio-cur').textContent = state.daily.bio;
+  document.getElementById('vol-bio-goal').textContent = bioG;
+  document.getElementById('vol-bio-bar').style.width = Math.min(100, (state.daily.bio / bioG) * 100) + '%';
+
+  document.getElementById('lifetime-strip').innerHTML = `
+    <span class="tag tag-gen mono">Total Solved: ${s.lifePyq + s.lifeBio} Qs</span>
+    <span class="tag tag-phy mono">PYQs: ${s.lifePyq}</span>
+    <span class="tag tag-bio mono">Bio MCQs: ${s.lifeBio}</span>
+    <span class="tag tag-ok mono">Last 7d: ${s.weekQs} Qs</span>
+  `;
+
+  const locked = state.daily.tasks.filter(t => t.slot === 'locked');
+  const flex = state.daily.tasks.filter(t => t.slot !== 'locked');
+  document.getElementById('locked-count').textContent = `${locked.filter(t=>t.done).length}/${locked.length}`;
+  document.getElementById('flex-count').textContent = `${flex.filter(t=>t.done).length}/${flex.length}`;
+
+  document.getElementById('list-locked').innerHTML = locked.length ? locked.map(taskRowHTML).join('') : '<div class="empty">No locked goals — tap + New Goal or push a micro-topic!</div>';
+  document.getElementById('list-flex').innerHTML = flex.length ? flex.map(taskRowHTML).join('') : '<div class="empty">No versatile goals yet.</div>';
+
+  const qPrev = document.getElementById('today-queue-preview');
+  if (!state.myQueue.length) {
+    qPrev.innerHTML = '<div class="empty">Your personal queue is empty. Open <strong>📚 Topics</strong> and tap <strong>📌</strong> on any micro-topic or unit you choose to study next.</div>';
+  } else {
+    qPrev.innerHTML = state.myQueue.slice(0, 3).map(q => `
+      <div class="task-row" style="align-items:center">
+        <div class="task-body">
+          <div class="task-text">${esc(q.label)}</div>
+          <div class="task-meta">
+            <span class="tag tag-${q.sub}">${q.sub.toUpperCase()}</span>
+            <span class="tag tag-gen">${q.kind === 'topic' ? 'Micro-Topic' : 'Full Unit'}</span>
+          </div>
+        </div>
+        <button class="btn-ok btn-sm" onclick="pushQueueItemToToday('${q.id}','locked')">+ Today</button>
+      </div>
+    `).join('');
+  }
+
+  const cells = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = localDateStr(d);
+    const h = state.history[key];
+    let lvl = '';
+    if (h) {
+      const sc = (h.doneTasks || 0) + (h.pyq >= pyqG ? 2 : h.pyq > 0 ? 1 : 0) + (h.bio >= bioG ? 2 : h.bio > 0 ? 1 : 0);
+      lvl = sc >= 6 ? 'l3' : sc >= 3 ? 'l2' : 'l1';
+    }
+    cells.push(`<button class="heat-cell ${lvl} ${key===today?'today':''}" onclick="inspectDay('${key}')">${d.getDate()}</button>`);
+  }
+  document.getElementById('heat-grid').innerHTML = cells.join('');
+}
+
+function taskRowHTML(t) {
+  const lbl = t.sub === 'phy' ? 'PHY' : t.sub === 'chem' ? 'CHEM' : t.sub === 'bio' ? 'BIO' : 'ALL';
+  return `<div class="task-row ${t.done?'done':''}">
+    <button class="chk-box ${t.done?'checked':''}" onclick="toggleTask('${t.id}')">${t.done?'✓':''}</button>
+    <div class="task-body">
+      <div class="task-text">${esc(t.text)}</div>
+      <div class="task-meta"><span class="tag tag-${t.sub||'gen'}">${lbl}</span></div>
+    </div>
+    <button class="del-btn" onclick="deleteTask('${t.id}')">✕</button>
+  </div>`;
+}
+
+function addVol(kind, delta) {
+  buzz(10);
+  state.daily[kind] = Math.max(0, (state.daily[kind] || 0) + delta);
+  save(); renderHUD(); renderToday();
+}
+function customVolPrompt(kind) {
+  const cur = state.daily[kind] || 0;
+  const label = kind === 'pyq' ? 'Phy/Chem PYQs solved today' : 'Bio NCERT MCQs solved today';
+  const val = prompt(`Set exact count for ${label}:`, String(cur));
+  if (val === null) return;
+  const n = parseInt(val, 10);
+  if (isNaN(n) || n < 0) { toast('Enter a valid number'); return; }
+  state.daily[kind] = n;
+  buzz(12);
+  save(); renderHUD(); renderToday();
+}
+function toggleTask(id) {
+  const t = state.daily.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  buzz(12);
+  save(); renderHUD(); renderToday();
+}
+function deleteTask(id) {
+  state.daily.tasks = state.daily.tasks.filter(x => x.id !== id);
+  save(); renderHUD(); renderToday();
+}
+function pushTextToToday(text, sub, slot) {
+  if (state.daily.tasks.some(t => t.text === text)) { toast('Already in Today'); return; }
+  state.daily.tasks.unshift({ id: 't_' + Date.now() + Math.random().toString(36).slice(2,5), text, sub: sub || 'gen', slot: slot || 'locked', done: false });
+  buzz(10);
+  save(); renderHUD();
+  if (activeTab === 'today') renderToday();
+  toast('Added to Today (' + (slot === 'flex' ? 'Versatile' : 'Locked 9–2') + ')');
+}
+function saveCurrentTasksAsDefault() {
+  state.dailyTemplate = state.daily.tasks.map(t => ({ ...t, done: false }));
+  save();
+  toast('Saved as your new daily auto-reset template!');
+}
+function resetTodayChecklist() {
+  if (!confirm('Reset today\'s question counts & tasks to your template?')) return;
+  state.daily.pyq = 0; state.daily.bio = 0;
+  state.daily.tasks = state.dailyTemplate.map(t => ({ ...t, done: false }));
+  save(); renderHUD(); renderToday();
+  toast('Reset to your daily template');
+}
+function inspectDay(key) {
+  const h = state.history[key];
+  document.getElementById('heat-detail').textContent = h
+    ? `${key} → Tasks: ${h.doneTasks}/${h.totalTasks} · PYQs: ${h.pyq} · Bio MCQs: ${h.bio}`
+    : `${key}: No output logged`;
+}
+
+// ==================== TAB 2: MICRO-TOPIC SYLLABUS ====================
+function setFilterSub(val, btn) {
+  fSub = val;
+  [...btn.parentElement.children].forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTopics();
+}
+function toggleTrackMode() {
+  state.trackMode = state.trackMode === 'quick' ? 'deep' : 'quick';
+  buzz(10);
+  save(); renderTopics();
+  toast(state.trackMode === 'deep' ? 'Deep Mode: Lec · NCERT · PYQ · Rev' : 'Quick Mode: 1-tap ○ → ◐ → ✓');
+}
+function toggleExpandAll() {
+  allExpanded = !allExpanded;
+  const units = getEffectiveUnits();
+  for (const u of units) expandedUnits[u.id] = allExpanded;
+  document.getElementById('btn-exp-all').textContent = allExpanded ? '⊟ Collapse' : '⊞ Expand';
+  renderTopics();
+}
+
+function renderTopics() {
+  const units = getEffectiveUnits();
+  const isDeep = state.trackMode === 'deep';
+  document.getElementById('btn-track-mode').textContent = isDeep ? '🔬 Deep 4-Stage' : '⚡ Quick Tap';
+  document.getElementById('syl-hint').textContent = isDeep
+    ? 'Deep Mode: Tap Lec / NCERT / PYQ / Rev inside any micro-topic'
+    : 'Quick Mode: Tap ○ (0%) → ◐ (50%) → ✓ (100%) on any micro-topic';
+
+  const q = (document.getElementById('syl-search').value || '').trim().toLowerCase();
+  const fPhase = document.getElementById('f-phase').value;
+  const fStat = document.getElementById('f-status').value;
+  const fMode = document.getElementById('f-mode').value;
+  const fSort = document.getElementById('f-sort').value;
+
+  const filtered = [];
+  for (const u of units) {
+    if (fSub !== 'all' && u.sub !== fSub) continue;
+    if (fPhase !== 'all' && String(u.p) !== fPhase) continue;
+    if (fMode !== 'all' && u.m !== fMode) continue;
+
+    const matchingTopics = u.topics.filter(tp => {
+      const frac = topicFraction(tp.id);
+      const p = getTopicProg(tp.id);
+      if (fStat === 'pending' && frac >= 0.99) return false;
+      if (fStat === 'progress' && !(frac > 0 && frac < 0.99)) return false;
+      if (fStat === 'done' && frac < 0.99) return false;
+      if (fStat === 'weak' && !p.weak) return false;
+      if (q && !(tp.t.toLowerCase().includes(q) || u.name.toLowerCase().includes(q) || u.num.toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    if (!matchingTopics.length && (q || fStat !== 'all')) continue;
+    filtered.push({ u, matchingTopics, uf: unitFraction(u) });
+  }
+
+  // User-controlled sorting
+  if (fSort === 'weight') filtered.sort((a, b) => (b.u.q - a.u.q) || (a.uf - b.uf));
+  else if (fSort === 'lowest') filtered.sort((a, b) => (a.uf - b.uf) || (b.u.q - a.u.q));
+  else if (fSort === 'phase') filtered.sort((a, b) => (a.u.p - b.u.p) || (b.u.q - a.u.q));
+
+  let shownTopics = 0;
+  const htmlParts = filtered.map(({ u, matchingTopics, uf: ufRaw }) => {
+    shownTopics += matchingTopics.length;
+    const uf = Math.round(ufRaw * 100);
+    const doneCnt = u.topics.filter(tp => topicFraction(tp.id) >= 0.99).length;
+    const isOpen = !!expandedUnits[u.id] || !!q || fStat === 'weak' || fStat === 'progress';
+    const inQ = state.myQueue.some(x => x.kind === 'unit' && x.refId === u.id);
+    const modeLbl = u.m === 'full' ? '🧱 Full' : u.m === 'ncert' ? '📖 NCERT' : '⚡ 1-Shot';
+
+    const topicsHTML = isOpen ? `<div class="unit-body">
+      <div class="unit-toolbar">
+        <button class="btn-sm ${inQ?'btn-primary':''}" onclick="toggleQueueById('unit','${u.id}','${u.id}')">${inQ?'📌 Queued':'📌 Queue Unit'}</button>
+        <button class="btn-sm" onclick="openEditUnitSheet('${u.id}')">⚙️ Edit / Bulk</button>
+        <button class="btn-sm btn-ok" onclick="openAddTopicSheet('${u.id}')">+ Add Topic</button>
+      </div>
+      ${matchingTopics.map(tp => renderTopicRow(u, tp, isDeep)).join('')}
+    </div>` : '';
+
+    return `<div class="unit-card ${uf===100?'mastered':''}">
+      <div class="unit-head" onclick="toggleUnitOpen('${u.id}')">
+        <div style="flex:1;min-width:0">
+          <div class="unit-title">${esc(u.num)}: ${esc(u.name)}</div>
+          <div class="task-meta" style="margin-top:4px">
+            <span class="tag tag-${u.sub}">${u.sub.toUpperCase()}</span>
+            <span class="tag tag-${u.m==='full'?'full':'oneshot'}">${modeLbl}</span>
+            <span class="tag tag-gen">P${u.p} · ~${u.q}Q</span>
+            <span class="mono" style="font-weight:700;color:${uf===100?'var(--ok)':'var(--muted)'}">${doneCnt}/${u.topics.length} (${uf}%)</span>
+          </div>
+          <div class="bar-track" style="margin-top:6px"><div class="bar-fill bg-${u.sub}" style="width:${uf}%"></div></div>
+        </div>
+        <span style="font-size:16px;color:var(--muted);padding-left:6px">${isOpen?'▴':'▾'}</span>
+      </div>
+      ${topicsHTML}
+    </div>`;
+  });
+
+  document.getElementById('syl-meta-lbl').textContent = `Showing ${filtered.length} Units · ${shownTopics} Micro-Topics`;
+  document.getElementById('units-list').innerHTML = htmlParts.length ? htmlParts.join('') : '<div class="empty">No matching micro-topics. Clear filters or tap + Unit.</div>';
+}
+
+function renderTopicRow(u, tp, isDeep) {
+  const p = getTopicProg(tp.id);
+  const frac = topicFraction(tp.id);
+  const pct = Math.round(frac * 100);
+  const isDone = frac >= 0.99;
+  const isPart = frac > 0 && frac < 0.99;
+  const inQ = state.myQueue.some(x => x.kind === 'topic' && x.refId === tp.id);
+
+  const quickBtn = `<button class="chk-box ${isDone?'checked':isPart?'partial':''}" onclick="cycleTopicQuick('${tp.id}')" title="Tap: ○ → ◐ → ✓">${isDone?'✓':isPart?'◐':''}</button>`;
+  const deepControls = isDeep ? `<div class="ms-strip">
+    <button class="ms-pill ${p.lec?'on':''}" onclick="toggleTopicMS('${tp.id}','lec')">${p.lec?'✓':''} Lec</button>
+    <button class="ms-pill ${p.ncert?'on':''}" onclick="toggleTopicMS('${tp.id}','ncert')">${p.ncert?'✓':''} NCERT</button>
+    <button class="ms-pill ${p.pyq?'on':''}" onclick="toggleTopicMS('${tp.id}','pyq')">${p.pyq?'✓':''} PYQ</button>
+    <button class="ms-pill ${p.rev?'on':''}" onclick="toggleTopicMS('${tp.id}','rev')">${p.rev?'✓':''} Rev${p.revCount>1?'×'+p.revCount:''}</button>
+  </div>` : `<span class="mono" style="font-size:11px;font-weight:700;color:${isDone?'var(--ok)':isPart?'var(--warn)':'var(--dim)'}">${isDone?'Mastered 100%':isPart?'In Progress '+pct+'%':'Not Started'}</span>`;
+
+  return `<div class="topic-row ${isDone?'t-done':''} ${p.weak?'t-weak':''}">
+    <div class="topic-main">
+      ${quickBtn}
+      <div style="flex:1;min-width:0">
+        <div class="topic-title">${esc(tp.t)}</div>
+        ${p.note ? `<div class="topic-note">📝 ${esc(p.note)}</div>` : ''}
+      </div>
+    </div>
+    <div class="topic-actions">
+      ${deepControls}
+      <div class="ms-strip">
+        <button class="btn-ico ${p.weak?'btn-danger':''}" onclick="toggleTopicWeak('${tp.id}')" title="Flag Weak">🔴</button>
+        <button class="btn-ico ${inQ?'btn-primary':''}" onclick="toggleQueueById('topic','${tp.id}','${u.id}')" title="Pin to My Queue">📌</button>
+        <button class="btn-ico" onclick="openTopicMenuSheet('${u.id}','${tp.id}')" title="Note / Push to Today / Hide">⋯</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleUnitOpen(uid) {
+  expandedUnits[uid] = !expandedUnits[uid];
+  renderTopics();
+}
+
+function cycleTopicQuick(tid) {
+  const today = localDateStr();
+  const p = { ...getTopicProg(tid) };
+  const frac = topicFraction(tid);
+  if (frac < 0.01) {
+    p.lec = true; p.ncert = true; p.pyq = false; p.rev = false;
+    p.touched = today;
+  } else if (frac < 0.99) {
+    p.lec = true; p.ncert = true; p.pyq = true; p.rev = true;
+    p.touched = p.touched || today;
+    p.lastRev = today;
+    p.revCount = Math.max(1, (p.revCount || 0) + 1);
+  } else {
+    p.lec = false; p.ncert = false; p.pyq = false; p.rev = false;
+    p.touched = ''; p.lastRev = ''; p.revCount = 0;
+  }
+  buzz(12);
+  state.topicProgress[tid] = p;
+  save(); renderHUD(); renderTopics();
+}
+
+function toggleTopicMS(tid, field) {
+  const today = localDateStr();
+  const p = { ...getTopicProg(tid) };
+  p[field] = !p[field];
+  if (p[field]) {
+    if (!p.touched) p.touched = today;
+    if (field === 'rev') { p.lastRev = today; p.revCount = Math.max(1, (p.revCount || 0) + 1); }
+    else p.touched = today;
+  } else {
+    if (field === 'rev') p.revCount = Math.max(0, (p.revCount || 1) - 1);
+    if (!p.lec && !p.ncert && !p.pyq && !p.rev) { p.touched = ''; p.lastRev = ''; }
+  }
+  buzz(10);
+  state.topicProgress[tid] = p;
+  save(); renderHUD(); renderTopics();
+}
+
+function toggleTopicWeak(tid) {
+  const p = { ...getTopicProg(tid) };
+  p.weak = !p.weak;
+  buzz(10);
+  state.topicProgress[tid] = p;
+  save(); renderHUD(); renderTopics();
+  toast(p.weak ? 'Flagged Weak — collected in Queue → Weak' : 'Removed Weak flag');
+}
+
+function toggleQueueById(kind, refId, unitId) {
+  const idx = state.myQueue.findIndex(x => x.kind === kind && x.refId === refId);
+  if (idx >= 0) {
+    state.myQueue.splice(idx, 1);
+    toast('Removed from My Queue');
+  } else {
+    const u = getEffectiveUnits().find(x => x.id === unitId);
+    if (!u) return;
+    let label = u.num + ': ' + u.name;
+    if (kind === 'topic') {
+      const tp = u.topics.find(t => t.id === refId);
+      if (!tp) return;
+      label = tp.t;
+    }
+    state.myQueue.push({ id: 'q_' + Date.now() + Math.random().toString(36).slice(2,5), kind, refId, unitId, label, sub: u.sub });
+    buzz(10);
+    toast('Pinned to My Study Queue');
+  }
+  save();
+  if (activeTab === 'topics') renderTopics();
+  else if (activeTab === 'queue') renderQueueTab();
+  else if (activeTab === 'today') renderToday();
+}
+function pushQueueItemToToday(qid, slot) {
+  const item = state.myQueue.find(x => x.id === qid);
+  if (!item) return;
+  pushTextToToday(item.label, item.sub, slot || 'locked');
+}
+function pushTopicToToday(uid, tid, slot) {
+  const u = getEffectiveUnits().find(x => x.id === uid);
+  const tp = u ? u.topics.find(t => t.id === tid) : null;
+  if (!u || !tp) return;
+  pushTextToToday(tp.t, u.sub, slot || 'locked');
+}
+
+// ==================== TAB 3: MY QUEUE, RADAR, WEAK, RECALL DRILL & RANK LOCK ====================
+function setQueueSub(panel, btn) {
+  queueSub = panel;
+  [...document.getElementById('queue-seg').children].forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['myqueue','radar','weak','ranklock'].forEach(k => {
+    document.getElementById('q-panel-' + k).classList.toggle('hidden', k !== panel);
+  });
+  renderQueueTab();
+}
+
+function getDueAndWeakLists() {
+  const units = getEffectiveUnits();
+  const today = localDateStr();
+  const due = [], weak = [];
+  for (const u of units) {
+    for (const tp of u.topics) {
+      const p = getTopicProg(tp.id);
+      const frac = topicFraction(tp.id);
+      if (p.weak) weak.push({ u, tp, p, frac });
+      const base = p.lastRev || p.touched;
+      if (base && frac > 0) {
+        const gap = daysBetween(base, today);
+        const thresh = p.revCount >= 2 ? 21 : p.revCount === 1 ? 7 : 3;
+        if (gap >= thresh) due.push({ u, tp, p, gap, thresh });
+      }
+    }
+  }
+  due.sort((a, b) => b.gap - a.gap);
+  return { due, weak };
+}
+
+function renderQueueTab() {
+  const { due, weak } = getDueAndWeakLists();
+  document.getElementById('seg-rev-cnt').textContent = due.length ? `(${due.length})` : '';
+  document.getElementById('seg-weak-cnt').textContent = weak.length ? `(${weak.length})` : '';
+
+  document.getElementById('my-queue-list').innerHTML = state.myQueue.length ? state.myQueue.map((item, i) => `
+    <div class="task-row" style="align-items:center">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <button class="btn-ico" style="min-height:26px;min-width:26px;font-size:11px" onclick="moveQueue(${i},-1)" ${i===0?'disabled':''}>↑</button>
+        <button class="btn-ico" style="min-height:26px;min-width:26px;font-size:11px" onclick="moveQueue(${i},1)" ${i===state.myQueue.length-1?'disabled':''}>↓</button>
+      </div>
+      <div class="task-body">
+        <div class="task-text">${esc(item.label)}</div>
+        <div class="task-meta">
+          <span class="tag tag-${item.sub}">${item.sub.toUpperCase()}</span>
+          <span class="tag tag-gen">#${i+1} · ${item.kind==='topic'?'Micro-Topic':'Unit'}</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="btn-ok btn-sm" onclick="pushQueueItemToToday('${item.id}','locked')">+ Today</button>
+        <button class="del-btn" onclick="removeQueue(${i})">✕</button>
+      </div>
+    </div>
+  `).join('') : '<div class="empty">No items pinned yet. Go to <strong>📚 Topics</strong> and tap <strong>📌</strong> on any topic or unit you choose to study in your own order.</div>';
+
+  document.getElementById('rev-due-list').innerHTML = due.length ? due.map(d => `
+    <div class="task-row" style="align-items:center">
+      <div class="task-body">
+        <div class="task-text">${esc(d.tp.t)}</div>
+        <div class="task-meta">
+          <span class="tag tag-${d.u.sub}">${d.u.sub.toUpperCase()} · ${esc(d.u.num)}</span>
+          <span class="tag tag-vh">${d.gap}d ago (Cycle ${d.thresh}d)</span>
+        </div>
+      </div>
+      <button class="btn-ok btn-sm" onclick="markTopicRevised('${d.tp.id}')">✓ Revised</button>
+    </div>
+  `).join('') : '<div class="empty">✅ All caught up! Topics you mark will auto-appear here after 3, 7 & 21 days.</div>';
+
+  document.getElementById('weak-topic-list').innerHTML = weak.length ? weak.map(w => `
+    <div class="task-row" style="align-items:center">
+      <div class="task-body">
+        <div class="task-text">${esc(w.tp.t)}</div>
+        <div class="task-meta">
+          <span class="tag tag-${w.u.sub}">${w.u.sub.toUpperCase()} · ${esc(w.u.name)}</span>
+          ${w.p.note ? `<span class="tag tag-full">📝 ${esc(w.p.note)}</span>` : ''}
+        </div>
+      </div>
+      <div style="display:flex;gap:4px">
+        <button class="btn-primary btn-sm" onclick="pushTopicToToday('${w.u.id}','${w.tp.id}','locked')">+ Today</button>
+        <button class="btn-ok btn-sm" onclick="clearWeak('${w.tp.id}')">Fixed</button>
+      </div>
+    </div>
+  `).join('') : '<div class="empty">No weak micro-topics flagged yet. Tap 🔴 on any tough topic inside 📚 Topics.</div>';
+
+  const mc = state.mocks.length;
+  const boxes = Array.from({length: 10}, (_, i) => `<span class="tag ${i<mc?'tag-ok':'tag-gen'}" style="padding:4px 7px">${i<mc?'✓ ':''}M${i+1}</span>`).join(' ');
+  document.getElementById('rank-lock-list').innerHTML =
+    `<div style="margin-bottom:10px"><div class="card-sub" style="margin-bottom:5px">Full Mocks Logged (${mc}/10):</div><div style="display:flex;gap:4px;flex-wrap:wrap">${boxes}</div></div>` +
+    state.rankLock.map(r => `<div class="task-row ${r.done?'done':''}">
+      <button class="chk-box ${r.done?'checked':''}" onclick="toggleRankLock('${r.id}')">${r.done?'✓':''}</button>
+      <div class="task-body"><div class="task-text">${esc(r.label)}</div></div>
+      <button class="del-btn" onclick="deleteRankLock('${r.id}')">✕</button>
+    </div>`).join('');
+}
+
+// ===== ACTIVE RECALL FLASH DRILL (ZERO TIMERS, PURE RECALL OUTPUT) =====
+function startRecallDrill(mode) {
+  let items = [];
+  if (mode === 'radar') {
+    const { due } = getDueAndWeakLists();
+    items = due.map(d => ({ kind: 'topic', id: d.tp.id, sub: d.u.sub, meta: `${d.u.num}: ${d.u.name} · ${d.gap}d ago`, text: d.tp.t, note: d.p.note }));
+  } else if (mode === 'weak') {
+    const { weak } = getDueAndWeakLists();
+    items = weak.map(w => ({ kind: 'weak', id: w.tp.id, sub: w.u.sub, meta: `${w.u.num}: ${w.u.name}`, text: w.tp.t, note: w.p.note }));
+  } else if (mode === 'mistakes') {
+    items = state.mistakes.filter(m => !m.fixed).map(m => ({ kind: 'mistake', id: m.id, sub: m.sub, meta: `${m.chap || 'General'} · ${m.type}`, text: m.note, note: '' }));
+  }
+  if (!items.length) { toast('Nothing pending to drill right now!'); return; }
+  drillSession = { mode, items, idx: 0, passed: 0 };
+  renderDrillCard();
+}
+
+function renderDrillCard() {
+  if (!drillSession) return;
+  if (drillSession.idx >= drillSession.items.length) {
+    openSheet(`
+      <div class="card-title" style="margin-bottom:6px">🎉 Active Recall Drill Complete!</div>
+      <div class="card-sub" style="margin-bottom:12px">Reviewed ${drillSession.items.length} item(s) · Marked Solid/Fixed: ${drillSession.passed}</div>
+      <button class="btn-primary" style="width:100%" onclick="closeSheet()">Done</button>
+    `);
+    drillSession = null;
+    renderAll();
+    return;
+  }
+  const it = drillSession.items[drillSession.idx];
+  const progress = `${drillSession.idx + 1} / ${drillSession.items.length}`;
+  openSheet(`
+    <div class="card-hdr" style="margin-bottom:4px">
+      <span class="card-title">⚡ Active Recall Drill</span>
+      <span class="tag tag-gen mono">${progress}</span>
+    </div>
+    <div class="card-sub">Close your eyes for 10 seconds & recall key NCERT lines, formulas, or exceptions before tapping.</div>
+    <div class="drill-card">
+      <div class="task-meta" style="margin-top:0">
+        <span class="tag tag-${it.sub}">${it.sub.toUpperCase()}</span>
+        <span class="tag tag-gen">${esc(it.meta)}</span>
+      </div>
+      <div class="drill-text">${esc(it.text)}</div>
+      ${it.note ? `<div class="topic-note">📝 ${esc(it.note)}</div>` : ''}
+    </div>
+    <div class="form-row">
+      <button class="btn-danger" onclick="drillAction(false)">🔴 Still Shaky</button>
+      <button class="btn-ok" onclick="drillAction(true)">✓ Solid / Fixed</button>
+    </div>
+  `);
+}
+
+function drillAction(solid) {
+  if (!drillSession) return;
+  const it = drillSession.items[drillSession.idx];
+  buzz(solid ? 12 : 6);
+  if (solid) {
+    drillSession.passed++;
+    if (it.kind === 'topic') {
+      const p = { ...getTopicProg(it.id) };
+      p.rev = true; p.lastRev = localDateStr(); p.revCount = (p.revCount || 0) + 1;
+      state.topicProgress[it.id] = p;
+    } else if (it.kind === 'weak') {
+      const p = { ...getTopicProg(it.id) };
+      p.weak = false; p.rev = true; p.lastRev = localDateStr(); p.revCount = (p.revCount || 0) + 1;
+      state.topicProgress[it.id] = p;
+    } else if (it.kind === 'mistake') {
+      const m = state.mistakes.find(x => x.id === it.id);
+      if (m) m.fixed = true;
+    }
+    save();
+  } else if (it.kind === 'topic') {
+    const p = { ...getTopicProg(it.id) };
+    p.weak = true;
+    state.topicProgress[it.id] = p;
+    save();
+  }
+  drillSession.idx++;
+  renderDrillCard();
+}
+
+function moveQueue(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= state.myQueue.length) return;
+  [state.myQueue[i], state.myQueue[j]] = [state.myQueue[j], state.myQueue[i]];
+  save(); renderQueueTab();
+}
+function removeQueue(i) { state.myQueue.splice(i, 1); save(); renderQueueTab(); }
+function markTopicRevised(tid) {
+  const today = localDateStr();
+  const p = { ...getTopicProg(tid) };
+  p.rev = true; p.lastRev = today; p.revCount = (p.revCount || 0) + 1;
+  buzz(12);
+  state.topicProgress[tid] = p;
+  save(); renderHUD(); renderQueueTab();
+  toast('Revision logged!');
+}
+function clearWeak(tid) {
+  const p = { ...getTopicProg(tid) };
+  p.weak = false;
+  buzz(10);
+  state.topicProgress[tid] = p;
+  save(); renderHUD(); renderQueueTab();
+  toast('Marked strong!');
+}
+function toggleRankLock(id) {
+  const r = state.rankLock.find(x => x.id === id);
+  if (!r) return;
+  r.done = !r.done;
+  buzz(10);
+  save(); renderQueueTab();
+}
+function deleteRankLock(id) { state.rankLock = state.rankLock.filter(x => x.id !== id); save(); renderQueueTab(); }
+function addRankLockItem() {
+  const lbl = prompt('Enter new Rank Lock milestone:');
+  if (!lbl || !lbl.trim()) return;
+  state.rankLock.push({ id: 'rl_' + Date.now(), label: lbl.trim(), done: false });
+  save(); renderQueueTab();
+}
+
+// ==================== TAB 4: MOCKS & MISTAKE ANALYTICS ====================
+function renderMocks() {
+  if (!document.getElementById('m-date').value) document.getElementById('m-date').value = localDateStr();
+  const mocks = state.mocks;
+  const sumEl = document.getElementById('mock-summary');
+  const splitEl = document.getElementById('mock-mode-split');
+  const box = document.getElementById('mock-chart-box');
+
+  if (!mocks.length) {
+    sumEl.textContent = 'Log CBT or OMR full-syllabus mocks to plot your /720 trajectory';
+    splitEl.innerHTML = '';
+    box.innerHTML = '<div class="empty">No mocks logged yet.</div>';
+    document.getElementById('mock-table-wrap').innerHTML = '';
+  } else {
+    const best = Math.max(...mocks.map(m => m.total));
+    const avg = Math.round(mocks.reduce((a, m) => a + m.total, 0) / mocks.length);
+    const cbtMocks = mocks.filter(m => m.mode === 'CBT');
+    const omrMocks = mocks.filter(m => m.mode !== 'CBT');
+    sumEl.textContent = `${mocks.length} Mock(s) · Best: ${best}/720 · Overall Avg: ${avg}/720`;
+
+    const splitTags = [];
+    if (cbtMocks.length) {
+      const cAvg = Math.round(cbtMocks.reduce((a, m) => a + m.total, 0) / cbtMocks.length);
+      splitTags.push(`<span class="tag tag-phy mono">💻 CBT Avg: ${cAvg}/720 (${cbtMocks.length})</span>`);
+    }
+    if (omrMocks.length) {
+      const oAvg = Math.round(omrMocks.reduce((a, m) => a + m.total, 0) / omrMocks.length);
+      splitTags.push(`<span class="tag tag-bio mono">📝 OMR Avg: ${oAvg}/720 (${omrMocks.length})</span>`);
+    }
+    splitEl.innerHTML = splitTags.join('');
+
+    const W = 620, H = 185, pL = 36, pR = 16, pT = 16, pB = 24;
+    const iW = W - pL - pR, iH = H - pT - pB;
+    const yOf = v => pT + iH - (Math.max(0, Math.min(720, v)) / 720) * iH;
+    const xOf = i => mocks.length === 1 ? pL + iW / 2 : pL + (i / (mocks.length - 1)) * iW;
+    const tY = yOf(state.settings.targetScore);
+    const pts = mocks.map((m, i) => `${xOf(i).toFixed(1)},${yOf(m.total).toFixed(1)}`).join(' ');
+    const grid = [180,360,540,720].map(v => {
+      const y = yOf(v).toFixed(1);
+      return `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3"/>
+              <text x="${pL-5}" y="${+y+3}" text-anchor="end" font-size="10" fill="var(--muted)">${v}</text>`;
+    }).join('');
+    const dots = mocks.map((m, i) => {
+      const cx = xOf(i).toFixed(1), cy = yOf(m.total).toFixed(1);
+      return `<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
+              <text x="${cx}" y="${+cy-8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text)">${m.total}</text>
+              <text x="${cx}" y="${H-7}" text-anchor="middle" font-size="9.5" fill="var(--muted)">M${i+1}</text>`;
+    }).join('');
+
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:200px;display:block;background:var(--surface2);border-radius:10px;border:1px solid var(--border)">
+      ${grid}
+      <line x1="${pL}" y1="${tY.toFixed(1)}" x2="${W-pR}" y2="${tY.toFixed(1)}" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="5,4"/>
+      <text x="${W-pR-2}" y="${(tY-4).toFixed(1)}" text-anchor="end" font-size="10" font-weight="700" fill="var(--ok)">Target ${state.settings.targetScore}</text>
+      ${mocks.length>1?`<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="${pts}"/>`:''}
+      ${dots}
+    </svg>`;
+
+    document.getElementById('mock-table-wrap').innerHTML = `<table>
+      <thead><tr><th>Mock</th><th>Mode</th><th class="c-phy">P</th><th class="c-chem">C</th><th class="c-bio">B</th><th>Total</th><th>Acc / Neg</th><th></th></tr></thead>
+      <tbody>${[...mocks].reverse().map(m => {
+        let accTxt = '—';
+        if (m.wrong >= 0 && m.wrong !== null && m.wrong !== undefined && m.wrong > 0) {
+          const estCorrect = Math.max(0, Math.round((m.total + m.wrong) / 4));
+          const acc = estCorrect + m.wrong > 0 ? Math.round((estCorrect / (estCorrect + m.wrong)) * 100) : 0;
+          accTxt = `${acc}% · -${m.wrong}`;
+        }
+        return `<tr>
+          <td style="font-weight:700">${esc(m.name)}<div style="font-size:10px;color:var(--dim)">${esc(m.date)}</div></td>
+          <td><span class="tag tag-gen">${esc(m.mode||'OMR')}</span></td>
+          <td class="mono">${m.phy}</td><td class="mono">${m.chem}</td><td class="mono">${m.bio}</td>
+          <td class="mono" style="font-weight:800;color:${m.total>=state.settings.targetScore?'var(--ok)':'var(--text)'}">${m.total}</td>
+          <td class="mono" style="font-size:11px;color:var(--danger)">${accTxt}</td>
+          <td><button class="del-btn" onclick="deleteMock('${m.id}')">✕</button></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+  }
+  renderMistakes();
+}
+
+function addMock() {
+  const phyRaw = document.getElementById('m-phy').value;
+  const chemRaw = document.getElementById('m-chem').value;
+  const bioRaw = document.getElementById('m-bio').value;
+  if (phyRaw === '' || chemRaw === '' || bioRaw === '') { toast('Enter Phy, Chem & Bio scores'); return; }
+  const phy = Number(phyRaw), chem = Number(chemRaw), bio = Number(bioRaw);
+  const wrong = Number(document.getElementById('m-wrong').value) || 0;
+  const name = document.getElementById('m-name').value.trim() || `Mock #${state.mocks.length + 1}`;
+  const mode = document.getElementById('m-mode').value;
+  const date = document.getElementById('m-date').value || localDateStr();
+  const total = phy + chem + bio;
+  state.mocks.push({ id: 'mk_' + Date.now(), name, mode, date, phy, chem, bio, total, wrong });
+  ['m-name','m-phy','m-chem','m-bio','m-wrong'].forEach(id => document.getElementById(id).value = '');
+  buzz(14);
+  save(); renderMocks(); toast(`Logged ${total}/720 (${mode})`);
+}
+function deleteMock(id) { state.mocks = state.mocks.filter(m => m.id !== id); save(); renderMocks(); }
+
+function setMistakeFilter(f) {
+  mistakeFilter = f;
+  ['unfixed','all','fixed'].forEach(k => document.getElementById('mf-'+k).classList.toggle('active', k === f));
+  renderMistakes();
+}
+function renderMistakes() {
+  const unfixed = state.mistakes.filter(m => !m.fixed);
+  const byType = {};
+  for (const m of unfixed) byType[m.type] = (byType[m.type] || 0) + 1;
+  document.getElementById('mistake-breakdown').innerHTML = Object.keys(byType).length
+    ? Object.entries(byType).sort((a,b)=>b[1]-a[1]).map(([k,v]) => `<span class="tag tag-vh">${esc(k)}: ${v}</span>`).join('')
+    : '';
+
+  const list = state.mistakes.filter(m => mistakeFilter==='unfixed' ? !m.fixed : mistakeFilter==='fixed' ? m.fixed : true);
+  document.getElementById('mf-unfixed').textContent = `Unfixed (${unfixed.length})`;
+  document.getElementById('mistake-list').innerHTML = list.length ? list.map(m => `
+    <div class="task-row ${m.fixed?'done':''}">
+      <button class="chk-box ${m.fixed?'checked':''}" onclick="toggleMistake('${m.id}')">${m.fixed?'✓':''}</button>
+      <div class="task-body">
+        <div class="task-text">${esc(m.note)}</div>
+        <div class="task-meta">
+          <span class="tag tag-${m.sub}">${m.sub.toUpperCase()}</span>
+          <span class="tag tag-gen">${esc(m.chap||'General')}</span>
+          <span class="tag tag-vh">${esc(m.type)}</span>
+          <span>${esc(m.date)}</span>
+        </div>
+      </div>
+      <button class="del-btn" onclick="deleteMistake('${m.id}')">✕</button>
+    </div>
+  `).join('') : '<div class="empty">Clean slate! Log wrong PYQ & mock concepts here.</div>';
+}
+function addMistake() {
+  const note = document.getElementById('err-note').value.trim();
+  if (!note) { toast('Write the mistake note first'); return; }
+  state.mistakes.unshift({
+    id: 'er_' + Date.now(),
+    sub: document.getElementById('err-sub').value,
+    chap: document.getElementById('err-chap').value.trim(),
+    type: document.getElementById('err-type').value,
+    note, fixed: false, date: localDateStr()
+  });
+  document.getElementById('err-note').value = '';
+  buzz(10);
+  save(); renderMistakes(); toast('Logged in Mistake Notebook');
+}
+function toggleMistake(id) {
+  const m = state.mistakes.find(x => x.id === id);
+  if (!m) return;
+  m.fixed = !m.fixed;
+  buzz(10);
+  save(); renderMistakes();
+}
+function deleteMistake(id) { state.mistakes = state.mistakes.filter(x => x.id !== id); save(); renderMistakes(); }
+
+// ==================== BOTTOM-SHEET CONTROLLERS ====================
+function openSheet(html) {
+  document.getElementById('sheet-content').innerHTML = html;
+  document.getElementById('sheet-backdrop').classList.add('open');
+}
+function closeSheet() {
+  document.getElementById('sheet-backdrop').classList.remove('open');
+  drillSession = null;
+}
+
+function openAddTaskSheet() {
+  openSheet(`
+    <div class="card-title" style="margin-bottom:10px">➕ Add Custom Output Goal</div>
+    <input type="text" id="sh-task-txt" placeholder="e.g., Solve 30 Gauss Law PYQs" style="margin-bottom:8px">
+    <div class="form-row" style="margin-bottom:10px">
+      <select id="sh-task-slot"><option value="locked">🔒 Locked (9–2)</option><option value="flex">🔄 Versatile</option></select>
+      <select id="sh-task-sub"><option value="gen">General</option><option value="phy">Physics</option><option value="chem">Chemistry</option><option value="bio">Biology</option></select>
+    </div>
+    <div class="form-row">
+      <button onclick="closeSheet()">Cancel</button>
+      <button class="btn-primary" onclick="submitAddTaskSheet()">Add Goal</button>
+    </div>
+  `);
+  setTimeout(() => { const el = document.getElementById('sh-task-txt'); if (el) el.focus(); }, 60);
+}
+function submitAddTaskSheet() {
+  const txt = (document.getElementById('sh-task-txt').value || '').trim();
+  if (!txt) { toast('Enter a goal first'); return; }
+  pushTextToToday(txt, document.getElementById('sh-task-sub').value, document.getElementById('sh-task-slot').value);
+  closeSheet();
+}
+
+function openTopicMenuSheet(uid, tid) {
+  const u = getEffectiveUnits().find(x => x.id === uid);
+  const tp = u ? u.topics.find(x => x.id === tid) : null;
+  if (!u || !tp) return;
+  const p = getTopicProg(tid);
+  openSheet(`
+    <div class="card-title" style="margin-bottom:4px">🎛️ Micro-Topic Controls</div>
+    <div class="card-sub" style="margin-bottom:10px">${esc(tp.t)}</div>
+    <label class="card-sub">Personal Study Note (NCERT pg, Lecture #, Formula trap)</label>
+    <input type="text" id="sh-tp-note" value="${esc(p.note||'')}" placeholder="Add a 1-line note..." style="margin:5px 0 10px">
+    <div class="form-row" style="margin-bottom:8px">
+      <button class="btn-primary" onclick="saveTopicNote('${tid}')">💾 Save Note</button>
+      <button class="btn-ok" onclick="pushTopicToToday('${u.id}','${tp.id}','locked');closeSheet()">+ Locked 9–2</button>
+      <button onclick="pushTopicToToday('${u.id}','${tp.id}','flex');closeSheet()">+ Versatile</button>
+    </div>
+    <div class="form-row">
+      <button class="btn-danger" onclick="hideTopic('${tid}')">🙈 Hide / Skip Topic</button>
+      <button onclick="closeSheet()">Close</button>
+    </div>
+  `);
+}
+function saveTopicNote(tid) {
+  const p = { ...getTopicProg(tid) };
+  p.note = (document.getElementById('sh-tp-note').value || '').trim();
+  state.topicProgress[tid] = p;
+  save(); renderTopics(); closeSheet(); toast('Note saved');
+}
+function hideTopic(tid) {
+  state.hiddenTopics[tid] = true;
+  state.myQueue = state.myQueue.filter(q => !(q.kind === 'topic' && q.refId === tid));
+  save(); renderHUD(); renderTopics(); closeSheet(); toast('Topic hidden (restore anytime in Control)');
+}
+
+function openAddTopicSheet(uid) {
+  const u = getEffectiveUnits().find(x => x.id === uid);
+  if (!u) return;
+  openSheet(`
+    <div class="card-title" style="margin-bottom:4px">➕ Add Custom Micro-Topic</div>
+    <div class="card-sub" style="margin-bottom:10px">Inside ${esc(u.num)}: ${esc(u.name)}</div>
+    <input type="text" id="sh-new-tp" placeholder="e.g., PW Extra Numericals / New NMC Sub-topic" style="margin-bottom:10px">
+    <div class="form-row">
+      <button onclick="closeSheet()">Cancel</button>
+      <button class="btn-primary" onclick="submitAddTopic('${uid}')">Add Micro-Topic</button>
+    </div>
+  `);
+}
+function submitAddTopic(uid) {
+  const txt = (document.getElementById('sh-new-tp').value || '').trim();
+  if (!txt) { toast('Enter topic name'); return; }
+  if (!state.customTopics[uid]) state.customTopics[uid] = [];
+  state.customTopics[uid].push({ id: 'ct_' + Date.now(), t: txt });
+  expandedUnits[uid] = true;
+  save(); renderHUD(); renderTopics(); closeSheet(); toast('Custom micro-topic added');
+}
+
+function openEditUnitSheet(uid) {
+  const u = getEffectiveUnits().find(x => x.id === uid);
+  if (!u) return;
+  openSheet(`
+    <div class="card-title" style="margin-bottom:4px">⚙️ Customize Unit</div>
+    <div class="card-sub" style="margin-bottom:10px">${esc(u.num)}: ${esc(u.name)}</div>
+    <div class="form-row" style="margin-bottom:10px">
+      <div>
+        <label class="card-sub">Phase</label>
+        <select id="sh-u-p">
+          <option value="1" ${u.p==1?'selected':''}>Phase 1 (Core)</option>
+          <option value="2" ${u.p==2?'selected':''}>Phase 2 (Speed)</option>
+          <option value="3" ${u.p==3?'selected':''}>Phase 3 / Custom</option>
+        </select>
+      </div>
+      <div>
+        <label class="card-sub">Study Mode</label>
+        <select id="sh-u-m">
+          <option value="full" ${u.m==='full'?'selected':''}>🧱 Full Lec</option>
+          <option value="oneshot" ${u.m==='oneshot'?'selected':''}>⚡ One-Shot</option>
+          <option value="ncert" ${u.m==='ncert'?'selected':''}>📖 Self NCERT</option>
+        </select>
+      </div>
+      <div>
+        <label class="card-sub">Est. Qs</label>
+        <input type="number" id="sh-u-q" value="${u.q}" min="0" max="25">
+      </div>
+    </div>
+    <div class="form-row" style="margin-bottom:8px">
+      <button class="btn-primary" onclick="saveUnitOverride('${uid}')">💾 Save Settings</button>
+      <button class="btn-ok" onclick="bulkMarkUnit('${uid}',true)">✓ Mark All Done</button>
+      <button class="btn-danger" onclick="bulkMarkUnit('${uid}',false)">↺ Reset Unit</button>
+    </div>
+    <button style="width:100%" onclick="closeSheet()">Close</button>
+  `);
+}
+function saveUnitOverride(uid) {
+  state.unitOverrides[uid] = {
+    ...(state.unitOverrides[uid] || {}),
+    p: Number(document.getElementById('sh-u-p').value),
+    m: document.getElementById('sh-u-m').value,
+    q: Math.max(0, Number(document.getElementById('sh-u-q').value) || 0)
+  };
+  save(); renderHUD(); renderTopics(); closeSheet(); toast('Unit settings updated');
+}
+function bulkMarkUnit(uid, done) {
+  const u = getEffectiveUnits().find(x => x.id === uid);
+  if (!u) return;
+  const today = localDateStr();
+  for (const tp of u.topics) {
+    const p = { ...getTopicProg(tp.id) };
+    p.lec = done; p.ncert = done; p.pyq = done; p.rev = done;
+    p.touched = done ? (p.touched || today) : '';
+    p.lastRev = done ? today : '';
+    p.revCount = done ? Math.max(1, p.revCount || 1) : 0;
+    state.topicProgress[tp.id] = p;
+  }
+  buzz(14);
+  save(); renderHUD(); renderTopics(); closeSheet();
+  toast(done ? 'All topics in unit marked 100%!' : 'Unit reset to 0%');
+}
+
+function openAddUnitSheet() {
+  openSheet(`
+    <div class="card-title" style="margin-bottom:10px">➕ Add New Custom Unit</div>
+    <input type="text" id="sh-cu-name" placeholder="Unit Name (e.g., Extra Practical Module)" style="margin-bottom:8px">
+    <div class="form-row" style="margin-bottom:8px">
+      <select id="sh-cu-sub"><option value="phy">Physics</option><option value="chem">Chemistry</option><option value="bio">Biology</option></select>
+      <select id="sh-cu-p"><option value="1">Phase 1</option><option value="2" selected>Phase 2</option><option value="3">Phase 3</option></select>
+      <input type="number" id="sh-cu-q" value="1" min="0" max="20" placeholder="Qs">
+    </div>
+    <textarea id="sh-cu-topics" rows="3" placeholder="Enter micro-topics (one per line)..." style="margin-bottom:10px"></textarea>
+    <div class="form-row">
+      <button onclick="closeSheet()">Cancel</button>
+      <button class="btn-primary" onclick="submitAddUnit()">Create Unit</button>
+    </div>
+  `);
+}
+function submitAddUnit() {
+  const name = (document.getElementById('sh-cu-name').value || '').trim();
+  if (!name) { toast('Enter unit name'); return; }
+  const sub = document.getElementById('sh-cu-sub').value;
+  const p = Number(document.getElementById('sh-cu-p').value) || 2;
+  const q = Math.max(0, Number(document.getElementById('sh-cu-q').value) || 1);
+  const lines = (document.getElementById('sh-cu-topics').value || '').split('\n').map(s => s.trim()).filter(Boolean);
+  const uid = 'cu_usr_' + Date.now();
+  const topics = (lines.length ? lines : [name + ' Core']).map((t, i) => ({ id: uid + '_' + i, t }));
+  state.customUnits.push({ id: uid, sub, num: 'Custom', name, p, m: 'full', pri: 'H', q, topics });
+  expandedUnits[uid] = true;
+  save(); renderHUD(); renderTopics(); closeSheet(); toast('Custom unit created!');
+}
+
+function showHiddenTopicsSheet() {
+  const hiddenIds = Object.keys(state.hiddenTopics).filter(k => state.hiddenTopics[k]);
+  if (!hiddenIds.length) { toast('No hidden topics'); return; }
+  const allBase = [...BASE_UNITS, ...state.customUnits];
+  const rows = hiddenIds.map(id => {
+    let title = id;
+    for (const u of allBase) {
+      const f = [...u.topics, ...(state.customTopics[u.id] || [])].find(t => t.id === id);
+      if (f) { title = `${u.num}: ${f.t}`; break; }
+    }
+    return `<div class="task-row" style="align-items:center">
+      <div class="task-body"><div class="task-text">${esc(title)}</div></div>
+      <button class="btn-ok btn-sm" onclick="restoreHiddenTopic('${id}')">Restore</button>
+    </div>`;
+  }).join('');
+  openSheet(`<div class="card-title" style="margin-bottom:8px">👁️ Hidden Topics (${hiddenIds.length})</div>${rows}<button style="width:100%;margin-top:8px" onclick="closeSheet()">Close</button>`);
+}
+function restoreHiddenTopic(tid) {
+  delete state.hiddenTopics[tid];
+  save(); renderHUD(); showHiddenTopicsSheet(); toast('Topic restored');
+}
+
+// ==================== TAB 5: AUTO-UPDATE ENGINE, SETTINGS & SYNC ====================
+function renderControl() {
+  document.getElementById('ver-status-lbl').textContent = `App v${APP_VERSION} · Syllabus: ${state.syllabusVersion}`;
+  document.getElementById('patch-url').value = state.settings.patchUrl || '';
+  document.getElementById('auto-check-chk').checked = !!state.settings.autoCheckUpdates;
+  document.getElementById('set-exam').value = state.settings.examDate;
+  document.getElementById('set-target').value = state.settings.targetScore;
+  document.getElementById('set-pyq').value = state.settings.pyqGoal;
+  document.getElementById('set-bio').value = state.settings.bioGoal;
+  document.getElementById('haptic-chk').checked = !!state.settings.haptics;
+}
+
+function saveSettings() {
+  const ex = document.getElementById('set-exam').value;
+  if (ex) state.settings.examDate = ex;
+  state.settings.targetScore = Math.max(300, Math.min(720, Number(document.getElementById('set-target').value) || 650));
+  state.settings.pyqGoal = Math.max(5, Number(document.getElementById('set-pyq').value) || 40);
+  state.settings.bioGoal = Math.max(10, Number(document.getElementById('set-bio').value) || 80);
+  state.settings.haptics = document.getElementById('haptic-chk').checked;
+  save(); renderHUD(); toast('Settings saved');
+}
+
+function savePatchUrl() {
+  state.settings.patchUrl = (document.getElementById('patch-url').value || '').trim();
+  state.settings.autoCheckUpdates = document.getElementById('auto-check-chk').checked;
+  save();
+}
+
+function compareSemver(a, b) {
+  const pa = String(a).split('.').map(Number);
+  const pb = String(b).split('.').map(Number);
+  for (let i = 0; i < 3; i++) {
+    if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+    if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+  }
+  return 0;
+}
+
+async function checkAppUpdate(manual = false) {
+  if (!navigator.onLine) { if (manual) toast('Offline — connect to check updates'); return; }
+  let foundAppUpdate = false;
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    const urls = ['./index.html?vcheck=' + Date.now(), './?vcheck=' + Date.now()];
+    for (const u of urls) {
+      try {
+        const resp = await fetch(u, { cache: 'no-store' });
+        if (resp.ok) {
+          const htmlText = await resp.text();
+          const m = htmlText.match(/name="app-version"\s+content="([^"]+)"/i);
+          if (m && compareSemver(m[1], APP_VERSION) > 0) {
+            foundAppUpdate = true;
+            document.getElementById('update-bar-msg').textContent = `🚀 Update v${m[1]} ready (Progress 100% safe)`;
+            document.getElementById('update-bar').classList.add('show');
+            break;
+          }
+        }
+      } catch (e) {}
+    }
+  }
+  if (state.settings.patchUrl) {
+    await fetchRemotePatch(manual);
+  } else if (manual && !foundAppUpdate) {
+    toast(`You are on the latest version (v${APP_VERSION})`);
+  }
+  state.settings.lastUpdateCheck = localDateStr();
+  save();
+}
+
+function applyAppReload() {
+  const url = location.href.split('?')[0] + '?updated=' + Date.now();
+  location.replace(url);
+}
+
+function dismissWhatsNew() {
+  state.lastSeenVersion = APP_VERSION;
+  document.getElementById('whatsnew-bar').classList.remove('show');
+  save();
+}
+
+function downloadStarterPatch() {
+  const starter = {
+    syllabusVersion: state.syllabusVersion,
+    settings: { examDate: state.settings.examDate },
+    addTopics: [],
+    hideTopics: [],
+    restoreTopics: [],
+    unitOverrides: {}
+  };
+  const blob = new Blob([JSON.stringify(starter, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'patch.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Downloaded starter patch.json');
+}
+
+async function fetchRemotePatch(manual = false) {
+  const url = (state.settings.patchUrl || '').trim();
+  if (!url) { if (manual) toast('Enter a Remote Patch URL first'); return; }
+  try {
+    const resp = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const patch = await resp.json();
+    const changed = applyPatchObject(patch);
+    if (manual) toast(changed ? 'Remote patch applied cleanly!' : 'Already up to date!');
+    else if (changed) toast('Auto-updated syllabus to ' + state.syllabusVersion);
+  } catch (e) {
+    if (manual) toast('Could not fetch patch URL');
+  }
+}
+
+function applyPastedPatch() {
+  const raw = (document.getElementById('patch-json-input').value || '').trim();
+  if (!raw) { toast('Paste a JSON patch first'); return; }
+  try {
+    const patch = JSON.parse(raw);
+    applyPatchObject(patch);
+    document.getElementById('patch-json-input').value = '';
+    toast('Update patch applied! Progress preserved.');
+  } catch (e) { toast('Invalid JSON patch format'); }
+}
+
+function applyPatchObject(patch) {
+  if (!patch || typeof patch !== 'object') return false;
+  let changed = false;
+  if (patch.syllabusVersion && patch.syllabusVersion !== state.syllabusVersion) {
+    state.syllabusVersion = String(patch.syllabusVersion); changed = true;
+  }
+  if (patch.settings && typeof patch.settings === 'object') {
+    state.settings = { ...state.settings, ...patch.settings }; changed = true;
+  }
+  if (patch.unitOverrides && typeof patch.unitOverrides === 'object') {
+    for (const [uid, ov] of Object.entries(patch.unitOverrides)) {
+      state.unitOverrides[uid] = { ...(state.unitOverrides[uid] || {}), ...ov };
+    }
+    changed = true;
+  }
+  if (Array.isArray(patch.addUnits)) {
+    for (const u of patch.addUnits) {
+      if (u.id && !state.customUnits.some(x => x.id === u.id)) { state.customUnits.push(u); changed = true; }
+    }
+  }
+  if (Array.isArray(patch.addTopics)) {
+    for (const item of patch.addTopics) {
+      if (!item.unitId || !item.id || !item.t) continue;
+      if (!state.customTopics[item.unitId]) state.customTopics[item.unitId] = [];
+      if (!state.customTopics[item.unitId].some(x => x.id === item.id)) {
+        state.customTopics[item.unitId].push({ id: item.id, t: item.t }); changed = true;
+      }
+    }
+  }
+  if (Array.isArray(patch.hideTopics)) {
+    for (const tid of patch.hideTopics) { state.hiddenTopics[tid] = true; changed = true; }
+  }
+  if (Array.isArray(patch.restoreTopics)) {
+    for (const tid of patch.restoreTopics) { delete state.hiddenTopics[tid]; changed = true; }
+  }
+  if (Array.isArray(patch.addRankLock)) {
+    for (const rl of patch.addRankLock) {
+      if (rl.id && !state.rankLock.some(x => x.id === rl.id)) {
+        state.rankLock.push({ id: rl.id, label: rl.label, done: false }); changed = true;
+      }
+    }
+  }
+  if (changed) { save(); renderAll(); }
+  return changed;
+}
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  const meta = document.getElementById('meta-theme-color');
+  const btn = document.getElementById('btn-theme');
+  if (t === 'amoled') { meta.content = '#000000'; btn.textContent = '🌙 OLED'; }
+  else if (t === 'slate') { meta.content = '#0b1120'; btn.textContent = '🌌 Slate'; }
+  else { meta.content = '#f4f1ea'; btn.textContent = '☀️ Paper'; }
+}
+function cycleTheme() {
+  const order = ['amoled', 'paper', 'slate'];
+  state.theme = order[(order.indexOf(state.theme) + 1) % order.length];
+  buzz(8);
+  applyTheme(state.theme); save();
+}
+function toggleZen() {
+  const on = document.body.classList.toggle('zen');
+  document.getElementById('btn-zen').classList.toggle('active', on);
+  buzz(10);
+  if (on && activeTab !== 'today') switchTab('today');
+}
+
+function encodeUTF8Base64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function decodeUTF8Base64(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `neet2027-v3.1-backup-${localDateStr()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('Backup downloaded');
+}
+function importJSON(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const p = JSON.parse(r.result);
+      if (!p || !p.daily) throw new Error('Invalid');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+      state = loadState();
+      applyTheme(state.theme); applyHudExpand(); renderAll();
+      toast('Backup restored!');
+    } catch (e) { toast('Invalid backup file'); }
+  };
+  r.readAsText(file);
+  ev.target.value = '';
+}
+function copySyncCode() {
+  const code = encodeUTF8Base64(JSON.stringify(state));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(() => toast('Sync code copied!')).catch(() => fallbackCopy(code));
+  } else fallbackCopy(code);
+}
+function fallbackCopy(txt) {
+  const ta = document.getElementById('sync-paste');
+  ta.value = txt; ta.select(); document.execCommand('copy');
+  toast('Sync code copied!');
+}
+function applySyncCode() {
+  const raw = (document.getElementById('sync-paste').value || '').trim();
+  if (!raw) { toast('Paste a sync code first'); return; }
+  try {
+    const p = JSON.parse(decodeUTF8Base64(raw));
+    if (!p || !p.daily) throw new Error('Invalid');
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
+    state = loadState();
+    applyTheme(state.theme); applyHudExpand();
+    document.getElementById('sync-paste').value = '';
+    renderAll(); toast('Synced from code!');
+  } catch (e) { toast('Invalid sync code'); }
+}
+function factoryReset() {
+  if (!confirm('Reset ALL micro-topics, mocks, queue & mistakes to 0%?')) return;
+  if (!confirm('Final confirmation — click OK to reset everything to 0.0%.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = defaultState();
+  applyTheme(state.theme); applyHudExpand(); renderAll();
+  toast('Reset to 0.0%');
+}
+
+// ==================== NAVIGATION & BATTERY-FRIENDLY LIFECYCLE ====================
+function switchTab(tab) {
+  activeTab = tab;
+  ['today','topics','queue','mocks','control'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  document.querySelectorAll('#nav-desktop button, #nav-mobile button').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  if (tab === 'today') renderToday();
+  else if (tab === 'topics') renderTopics();
+  else if (tab === 'queue') renderQueueTab();
+  else if (tab === 'mocks') renderMocks();
+  else if (tab === 'control') renderControl();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+function jumpSubject(sub) {
+  fSub = sub;
+  switchTab('topics');
+  const btns = document.querySelectorAll('#f-sub button');
+  btns.forEach(b => b.classList.remove('active'));
+  const idx = sub === 'phy' ? 1 : sub === 'chem' ? 2 : sub === 'bio' ? 3 : 0;
+  if (btns[idx]) btns[idx].classList.add('active');
+  renderTopics();
+}
+function renderAll() {
+  renderHUD();
+  switchTab(activeTab);
+}
+
+// Zero background polling — rollover check only when returning to app
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    const prev = state.daily.date;
+    rolloverIfNewDay(state);
+    if (state.daily.date !== prev) { save(); renderAll(); }
+  }
+});
+
+// Boot
+applyTheme(state.theme);
+applyHudExpand();
+if (compareSemver(APP_VERSION, state.lastSeenVersion) > 0) {
+  document.getElementById('whatsnew-bar').classList.add('show');
+}
+renderAll();
+if (state.settings.autoCheckUpdates && state.settings.lastUpdateCheck !== localDateStr()) {
+  setTimeout(() => checkAppUpdate(false), 1800);
+}
+</script>
+</body>
+</html>
