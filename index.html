@@ -2546,6 +2546,255 @@ renderAll();
 if (state.settings.autoCheckUpdates && state.settings.lastUpdateCheck !== localDateStr()) {
   setTimeout(() => checkAppUpdate(false), 1800);
 }
+  <!-- === START: NEET MOTIVATION & STUDY TIME TRACKER WIDGET === -->
+<style>
+  .nf-wrap {
+    max-width: 720px;
+    margin: 20px auto;
+    padding: 0 12px;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #f8fafc;
+    box-sizing: border-box;
+  }
+  .nf-card {
+    background: linear-gradient(145deg, #0f172a, #1e293b);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  .nf-quote-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #38bdf8;
+    font-weight: 700;
+  }
+  .nf-quote-text {
+    font-size: 15px;
+    line-height: 1.5;
+    font-style: italic;
+    color: #e2e8f0;
+    margin: 0;
+  }
+  .nf-btn-sm {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .nf-timer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .nf-badge {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .nf-presets {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .nf-preset {
+    flex: 1;
+    min-width: 68px;
+    background: #0f172a;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 7px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nf-preset.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #38bdf8;
+  }
+  .nf-display {
+    text-align: center;
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 8px 0 14px;
+    color: #ffffff;
+    font-variant-numeric: tabular-nums;
+  }
+  .nf-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .nf-btn {
+    flex: 1;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .nf-start { background: #10b981; color: #022c22; }
+  .nf-reset { background: #334155; color: #f8fafc; }
+</style>
+
+<div class="nf-wrap">
+  <!-- Motivational Quotes Card -->
+  <div class="nf-card">
+    <div class="nf-quote-top">
+      <span>🩺 Daily NEET Mindset</span>
+      <button class="nf-btn-sm" onclick="nfNextQuote()">Next Quote ↻</button>
+    </div>
+    <p class="nf-quote-text" id="nfQuoteText"></p>
+  </div>
+
+  <!-- Study Time Tracker Card -->
+  <div class="nf-card">
+    <div class="nf-timer-header">
+      <strong style="font-size:15px;">⏱️ Study Focus Tracker</strong>
+      <span class="nf-badge">Today: <span id="nfTodayTime">0h 0m</span></span>
+    </div>
+
+    <div class="nf-presets">
+      <button class="nf-preset active" onclick="nfSetMode(25, this)">25m Focus</button>
+      <button class="nf-preset" onclick="nfSetMode(50, this)">50m Deep</button>
+      <button class="nf-preset" onclick="nfSetMode(5, this)">5m Break</button>
+      <button class="nf-preset" onclick="nfSetMode(10, this)">10m Break</button>
+    </div>
+
+    <div class="nf-display" id="nfTimerDisplay">25:00</div>
+
+    <div class="nf-controls">
+      <button class="nf-btn nf-start" id="nfStartBtn" onclick="nfToggleTimer()">Start Session</button>
+      <button class="nf-btn nf-reset" onclick="nfResetTimer()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const quotes = [
+      "The white coat isn't given to the smartest person in the room—it's earned by the most consistent one.",
+      "Every NCERT line you revise today is a rank jump tomorrow.",
+      "Discipline is doing the PYQs even when you don't feel like it.",
+      "One day you will sign your name with 'Dr.' in front of it. Don't stop now.",
+      "Small daily targets beat last-minute panic every single time.",
+      "Mock test scores are feedback, not your final destiny. Analyse, fix, repeat.",
+      "Your future patients are counting on the effort you put in today."
+    ];
+
+    let qIdx = Math.floor(Math.random() * quotes.length);
+    const qEl = document.getElementById("nfQuoteText");
+
+    window.nfNextQuote = function () {
+      qIdx = (qIdx + 1) % quotes.length;
+      qEl.textContent = '"' + quotes[qIdx] + '"';
+    };
+    nfNextQuote();
+
+    // Daily study minutes storage (resets automatically each new day)
+    const todayKey = "neet_study_mins_" + new Date().toISOString().slice(0, 10);
+    let loggedMins = parseInt(localStorage.getItem(todayKey) || "0", 10);
+
+    function renderTodayTime() {
+      const h = Math.floor(loggedMins / 60);
+      const m = loggedMins % 60;
+      document.getElementById("nfTodayTime").textContent = h + "h " + m + "m";
+    }
+    renderTodayTime();
+
+    let modeMins = 25;
+    let secondsLeft = modeMins * 60;
+    let running = false;
+    let timerId = null;
+    let elapsedSinceLastLog = 0;
+
+    function updateDisplay() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+      const s = String(secondsLeft % 60).padStart(2, "0");
+      document.getElementById("nfTimerDisplay").textContent = m + ":" + s;
+    }
+
+    window.nfSetMode = function (mins, btn) {
+      clearInterval(timerId);
+      running = false;
+      modeMins = mins;
+      secondsLeft = mins * 60;
+      elapsedSinceLastLog = 0;
+      document.getElementById("nfStartBtn").textContent = "Start Session";
+      document.querySelectorAll(".nf-preset").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      updateDisplay();
+    };
+
+    window.nfToggleTimer = function () {
+      const btn = document.getElementById("nfStartBtn");
+      if (running) {
+        clearInterval(timerId);
+        running = false;
+        btn.textContent = "Resume";
+        return;
+      }
+      running = true;
+      btn.textContent = "Pause";
+      const isStudyMode = modeMins >= 25;
+
+      timerId = setInterval(() => {
+        if (secondsLeft > 0) {
+          secondsLeft--;
+          updateDisplay();
+
+          if (isStudyMode) {
+            elapsedSinceLastLog++;
+            if (elapsedSinceLastLog >= 60) {
+              loggedMins++;
+              elapsedSinceLastLog = 0;
+              localStorage.setItem(todayKey, String(loggedMins));
+              renderTodayTime();
+            }
+          }
+        } else {
+          clearInterval(timerId);
+          running = false;
+          btn.textContent = "Start Session";
+          alert(isStudyMode ? "Focus session complete! Great work." : "Break over! Back to NEET prep.");
+        }
+      }, 1000);
+    };
+
+    window.nfResetTimer = function () {
+      clearInterval(timerId);
+      running = false;
+      secondsLeft = modeMins * 60;
+      elapsedSinceLastLog = 0;
+      document.getElementById("nfStartBtn").textContent = "Start Session";
+      updateDisplay();
+    };
+  })();
+</script>
+<!-- === END: NEET MOTIVATION & STUDY TIME TRACKER WIDGET === -->
+  
 </script>
 </body>
 </html>
